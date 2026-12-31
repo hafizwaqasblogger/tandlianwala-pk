@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <link rel="stylesheet" href="./css/styles.css?v=9">
 
   <!-- Rich Structured Data (JSON-LD) for Google SEO -->
   <script type="application/ld+json">
@@ -636,8 +636,10 @@
       <div class="footer-bottom">
         <span>© <span id="yearSpan">2026</span> Tandlianwala.pk — تمام حقوق محفوظ ہیں۔</span>
         <div class="designer-credit" dir="ltr">
-          <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" class="designer-avatar" width="38" height="38" loading="lazy">
-          <span>Design by <strong>Ijaz Ahmad Wattoo</strong></span>
+          <button type="button" class="designer-avatar-btn" id="btnViewDesignerImg" aria-label="View Ijaz Ahmad Wattoo photo" title="تصویر بڑی دیکھنے کے لیے کلک کریں">
+            <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" class="designer-avatar" width="38" height="38" loading="lazy">
+          </button>
+          <span>Design by <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer" class="designer-link">Ijaz Ahmad Wattoo</a></span>
         </div>
       </div>
     </div>
@@ -700,11 +702,29 @@
     </div>
   </div>
 
+  <!-- Designer Image Lightbox Modal (Animated White & Green Border) -->
+  <div id="imageViewerModal" class="modal" role="dialog" aria-modal="true" aria-label="Ijaz Ahmad Wattoo Image Viewer">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="image-viewer-shell">
+      <button type="button" class="image-viewer-close" data-close-modal aria-label="بند کریں">✕</button>
+      <div class="animated-border-frame">
+        <div class="animated-border-inner">
+          <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" class="image-viewer-img">
+        </div>
+      </div>
+      <div class="image-viewer-caption" dir="ltr">
+        <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer" class="designer-link-pill">
+          Ijaz Ahmad Wattoo ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="./js/data.js?v=8" defer></script>
-  <script src="./js/app.js?v=8" defer></script>
+  <script src="./js/data.js?v=9" defer></script>
+  <script src="./js/app.js?v=9" defer></script>
 </body>
 </html>
