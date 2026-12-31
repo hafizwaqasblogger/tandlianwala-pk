@@ -3483,6 +3483,124 @@ main .faq-item summary {
   font-size: 0.96rem;
 }
 
+/* ==========================================================================
+   3-Column Quick Directory Panel (Clean Names Only — Minimalist Homepage)
+   ========================================================================== */
+.qdir-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+@media (min-width: 720px) {
+  .qdir-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+.qdir-col {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-top: 3px solid #047857;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.05);
+}
+
+.qdir-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #064E3B;
+}
+
+.qdir-ico {
+  font-size: 1.15rem;
+}
+
+.qdir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.qdir-list a {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+  transition: color 0.16s ease;
+}
+
+.qdir-list a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .qdir-list a::before {
+  transform-origin: left center;
+}
+
+.qdir-list a:hover {
+  color: #FFFFFF;
+}
+
+.qdir-list a:hover::before {
+  transform: scaleX(1);
+}
+
+html[data-theme="dark"] .qdir-col {
+  background: #10241D;
+  border-color: #1F4437;
+  border-top-color: #047857;
+}
+
+html[data-theme="dark"] .qdir-head {
+  color: #D1FAE5;
+  border-bottom-color: #1F4437;
+}
+
+html[data-theme="dark"] .qdir-list a {
+  color: #ECFDF5;
+}
+
+/* Keep homepage focused & minimalist: full datasets live on dedicated pages */
+#city,
+#villages,
+#business,
+#education,
+#health,
+#columns,
+#sports,
+#culture,
+#map {
+  display: none;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
