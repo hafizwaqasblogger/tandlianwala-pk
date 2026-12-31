@@ -10,6 +10,192 @@
 
   const STORAGE_BOOKMARKS = 'tlw_bookmarks_v1';
   const STORAGE_CUSTOM_BIZ = 'tlw_custom_businesses_v1';
+  const STORAGE_WEATHER = 'tlw_weather_cache_v1';
+
+  // Auto Date (Pakistan Standard Time) & Live Tandlianwala Weather Engine
+  const URDU_DAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+  const URDU_GREG_MONTHS = [
+    'جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون',
+    'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'
+  ];
+  const URDU_HIJRI_MONTHS = [
+    'محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاول', 'جمادی الثانی',
+    'رجب', 'شعبان', 'رمضان', 'شوال', 'ذوالقعدہ', 'ذوالحجہ'
+  ];
+
+  // Nanakshahi / Punjabi Desi Calendar (matches 18 Poh 558 on 31 Dec 2026)
+  function getDesiDateUrdu(year, month1to12, day) {
+    const starts = [
+      { m: 1, d: 13, name: 'ماگھ' },
+      { m: 2, d: 12, name: 'پھاگن' },
+      { m: 3, d: 14, name: 'چیت' },
+      { m: 4, d: 14, name: 'بیساکھ' },
+      { m: 5, d: 15, name: 'جیٹھ' },
+      { m: 6, d: 15, name: 'ہاڑھ' },
+      { m: 7, d: 16, name: 'ساون' },
+      { m: 8, d: 16, name: 'بھادوں' },
+      { m: 9, d: 15, name: 'اسو' },
+      { m: 10, d: 15, name: 'کاتک' },
+      { m: 11, d: 14, name: 'مگھر' },
+      { m: 12, d: 14, name: 'پوہ' }
+    ];
+
+    const todayUTC = Date.UTC(year, month1to12 - 1, day);
+    let chosen = { startUTC: Date.UTC(year - 1, 11, 14), name: 'پوہ' };
+    for (const s of starts) {
+      const sUTC = Date.UTC(year, s.m - 1, s.d);
+      if (sUTC <= todayUTC) {
+        chosen = { startUTC: sUTC, name: s.name };
+      }
+    }
+    const desiDay = Math.floor((todayUTC - chosen.startUTC) / 86400000) + 1;
+    const isBeforeChet = month1to12 < 3 || (month1to12 === 3 && day < 14);
+    const desiYear = isBeforeChet ? year - 1469 : year - 1468;
+    return `${desiDay} ${chosen.name} ${desiYear}`;
+  }
+
+  function getKarachiParts(date) {
+    const fmt = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Karachi',
+      weekday: 'short',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    });
+    const parts = {};
+    fmt.formatToParts(date).forEach((p) => { parts[p.type] = p.value; });
+    const wkMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return {
+      weekdayIdx: wkMap[parts.weekday] ?? date.getDay(),
+      year: Number(parts.year),
+      month: Number(parts.month),
+      day: Number(parts.day)
+    };
+  }
+
+  function getHijriUrdu(date) {
+    try {
+      const fmt = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric'
+      });
+      const parts = {};
+      fmt.formatToParts(date).forEach((p) => { parts[p.type] = p.value; });
+      const hDay = Number(parts.day);
+      const hMonth = Number(parts.month);
+      const hYear = Number(parts.year);
+      if (hDay && hMonth >= 1 && hMonth <= 12 && hYear) {
+        return `${hDay} ${URDU_HIJRI_MONTHS[hMonth - 1]} ${hYear}`;
+      }
+    } catch {
+      // Fallback below
+    }
+    return '';
+  }
+
+  function renderAutoDates() {
+    const now = new Date();
+    const pkt = getKarachiParts(now);
+
+    const dayEl = document.getElementById('metaDayName');
+    const gregEl = document.getElementById('metaGregorian');
+    const hijriEl = document.getElementById('metaHijri');
+    const desiEl = document.getElementById('metaDesi');
+
+    if (dayEl) dayEl.textContent = URDU_DAYS[pkt.weekdayIdx];
+    if (gregEl) gregEl.textContent = `${pkt.day} ${URDU_GREG_MONTHS[pkt.month - 1]} ${pkt.year}`;
+
+    const hijri = getHijriUrdu(now);
+    if (hijriEl && hijri) hijriEl.textContent = hijri;
+
+    if (desiEl) desiEl.textContent = getDesiDateUrdu(pkt.year, pkt.month, pkt.day);
+  }
+
+  function mapWeatherCodeUrdu(code, isDay) {
+    const day = isDay !== 0;
+    if (code === 0) return { icon: day ? '☀️' : '🌙', text: day ? 'دھوپ' : 'صاف رات' };
+    if (code === 1) return { icon: day ? '🌤️' : '🌙', text: day ? 'زیادہ تر دھوپ' : 'صاف آسمان' };
+    if (code === 2) return { icon: '⛅', text: 'جزوی ابر آلود' };
+    if (code === 3) return { icon: '☁️', text: 'ابر آلود' };
+    if (code === 45 || code === 48) return { icon: '🌫️', text: 'دھند' };
+    if (code >= 51 && code <= 57) return { icon: '🌦️', text: 'بوندا باندی' };
+    if ((code >= 61 && code <= 65) || (code >= 80 && code <= 82)) return { icon: '🌧️', text: 'بارش' };
+    if (code === 66 || code === 67) return { icon: '🌧️', text: 'سرد بارش' };
+    if (code >= 71 && code <= 77) return { icon: '❄️', text: 'برفباری' };
+    if (code >= 95) return { icon: '⛈️', text: 'گرج چمک' };
+    return { icon: day ? '☀️' : '🌙', text: day ? 'موسم صاف' : 'رات صاف' };
+  }
+
+  function applyWeatherUI(data) {
+    const iconEl = document.getElementById('weatherIcon');
+    const tempEl = document.getElementById('weatherTemp');
+    const descEl = document.getElementById('weatherDesc');
+    const btnEl = document.getElementById('metaWeather');
+    if (!tempEl || !data) return;
+
+    const info = mapWeatherCodeUrdu(data.code, data.isDay);
+    if (iconEl) iconEl.textContent = info.icon;
+    tempEl.textContent = `${Math.round(data.temp)}°C`;
+    if (descEl) descEl.textContent = info.text;
+    if (btnEl) {
+      const hum = data.humidity != null ? ` • نمی: ${data.humidity}%` : '';
+      const wind = data.wind != null ? ` • ہوا: ${Math.round(data.wind)} km/h` : '';
+      btnEl.title = `تاندلیانوالہ کا لائیو موسم: ${Math.round(data.temp)}°C ${info.text}${hum}${wind} (ریفریش کے لیے کلک کریں)`;
+    }
+  }
+
+  async function fetchLiveWeather(force) {
+    const CACHE_MAX_MS = 10 * 60 * 1000; // 10 minutes
+    const cached = loadJSON(STORAGE_WEATHER, null);
+    if (cached) applyWeatherUI(cached);
+    if (!force && cached && Date.now() - cached.fetchedAt < CACHE_MAX_MS) {
+      return;
+    }
+
+    const [lat, lon] = DATA.meta.coordinates;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m&timezone=Asia%2FKarachi`;
+
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('weather fetch failed');
+      const json = await res.json();
+      const cur = json && json.current;
+      if (!cur || typeof cur.temperature_2m !== 'number') throw new Error('invalid weather payload');
+
+      const weatherData = {
+        temp: cur.temperature_2m,
+        humidity: cur.relative_humidity_2m,
+        isDay: cur.is_day,
+        code: cur.weather_code,
+        wind: cur.wind_speed_10m,
+        fetchedAt: Date.now()
+      };
+      saveJSON(STORAGE_WEATHER, weatherData);
+      applyWeatherUI(weatherData);
+      if (force) showToast('تاندلیانوالہ کا تازہ موسم اپ ڈیٹ ہو گیا!');
+    } catch {
+      if (!cached) {
+        const descEl = document.getElementById('weatherDesc');
+        if (descEl) descEl.textContent = 'تاندلیانوالہ';
+      }
+    }
+  }
+
+  function initTopMetaBar() {
+    renderAutoDates();
+    // Auto-update day/date at midnight Pakistan time (checked every 60s)
+    setInterval(renderAutoDates, 60 * 1000);
+
+    // Live Tandlianwala weather (auto-refreshes every 15 minutes)
+    fetchLiveWeather(false);
+    setInterval(() => fetchLiveWeather(false), 15 * 60 * 1000);
+
+    document.getElementById('metaWeather')?.addEventListener('click', () => {
+      fetchLiveWeather(true);
+    });
+  }
 
   // State
   let bookmarks = loadJSON(STORAGE_BOOKMARKS, []);
@@ -1006,6 +1192,7 @@
   // Boot
   function init() {
     document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+    initTopMetaBar();
     renderTicker();
     renderStats();
     renderHub();
