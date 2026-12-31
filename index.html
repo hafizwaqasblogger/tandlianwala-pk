@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org https://api.open-meteo.com; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
 
   <!-- Primary SEO -->
   <title>تاندلیانوالہ — دیہات، یونین کونسلز اور کاروبار | Tandlianwala.pk</title>
@@ -144,6 +144,26 @@
        Sticky Site Header + Breaking News Ticker
        ======================================================================== -->
   <header class="site-header">
+    <!-- Auto Date (Gregorian, Hijri, Desi/Nanakshahi) & Live Tandlianwala Weather Bar -->
+    <div class="meta-topbar" role="region" aria-label="تاریخ اور تاندلیانوالہ کا لائیو موسم">
+      <div class="container meta-topbar-inner">
+        <div class="meta-dates" id="metaDates">
+          <span class="meta-day font-nastaliq" id="metaDayName">جمعرات</span>
+          <span class="meta-sep" aria-hidden="true">◆</span>
+          <span class="meta-item" id="metaGregorian">31 دسمبر 2026</span>
+          <span class="meta-sep" aria-hidden="true">◆</span>
+          <span class="meta-item" id="metaHijri">21 رجب 1448</span>
+          <span class="meta-sep" aria-hidden="true">◆</span>
+          <span class="meta-item" id="metaDesi">18 پوہ 558</span>
+        </div>
+        <button type="button" class="meta-weather" id="metaWeather" title="تاندلیانوالہ کا لائیو موسم — ریفریش کرنے کے لیے کلک کریں" aria-label="تاندلیانوالہ کا لائیو موسم">
+          <span class="meta-weather-icon" id="weatherIcon" aria-hidden="true">☀️</span>
+          <span class="meta-weather-temp" id="weatherTemp" dir="ltr">--°C</span>
+          <span class="meta-weather-desc" id="weatherDesc">لوڈ ہو رہا ہے</span>
+        </button>
+      </div>
+    </div>
+
     <div class="topbar">
       <div class="container topbar-inner">
         <a href="#top" class="brand" aria-label="Tandlianwala.pk ہوم پیج">
