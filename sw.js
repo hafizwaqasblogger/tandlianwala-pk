@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tandlianwala-pk-v6';
+const CACHE_NAME = 'tandlianwala-pk-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/styles.css?v=6',
-  './js/data.js?v=6',
-  './js/app.js?v=6',
+  './css/styles.css?v=7',
+  './js/data.js?v=7',
+  './js/app.js?v=7',
   './manifest.json',
   './assets/icon.svg',
   './assets/icon-maskable.svg'
@@ -35,9 +35,28 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) {
-    // Network first for external resources (fonts, map tiles)
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Network-first for HTML/CSS/JS so mobile users ALWAYS see the latest live layout
+  const isCodeOrDoc =
+    event.request.mode === 'navigate' ||
+    /\.(html|css|js)$/i.test(url.pathname);
+
+  if (isCodeOrDoc) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
     );
     return;
   }
