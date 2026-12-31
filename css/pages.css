@@ -127,6 +127,52 @@ button, input, select { font-family: var(--font); }
 }
 .pg-designer img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
 
+/* Fast Right-to-Left Red Pill Hover Effect (#E0181B fill, #FFFFFF text) */
+.pg-nav a,
+.pg-subnav a,
+.smd-sl-card,
+.smd-tabs-pill,
+.snp-cat {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.pg-nav a::before,
+.pg-subnav a::before,
+.smd-sl-card::before,
+.smd-tabs-pill::before,
+.snp-cat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.pg-nav a:hover,
+.pg-subnav a:hover,
+.smd-sl-card:hover,
+.smd-tabs-pill:hover,
+.snp-cat:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+  background: transparent !important;
+}
+
+.pg-nav a:hover::before,
+.pg-subnav a:hover::before,
+.smd-sl-card:hover::before,
+.smd-tabs-pill:hover::before,
+.snp-cat:hover::before {
+  transform: scaleX(1);
+}
+
 /* ==========================================================================
    News Page Layout (Mirroring samundri.pk/samundri-news/)
    ========================================================================== */
