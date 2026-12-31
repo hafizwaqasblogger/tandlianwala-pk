@@ -125,3 +125,137 @@ button, input, select { font-family: var(--font); }
   color: var(--white); font-family: 'Segoe UI', sans-serif; font-size: 0.85rem;
 }
 .pg-designer img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+
+/* ==========================================================================
+   News Page Layout (Mirroring samundri.pk/samundri-news/)
+   ========================================================================== */
+.snp-cats {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+}
+.snp-cat {
+  border: 1.5px solid var(--mint-border); background: var(--white); color: var(--emerald-deep);
+  padding: 5px 15px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.snp-cat:hover, .snp-cat.is-active {
+  background: var(--emerald); border-color: var(--emerald); color: var(--white);
+}
+.snp-featured {
+  display: grid; grid-template-columns: 1fr; gap: 0; background: var(--white);
+  border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 8px 28px rgba(6,78,59,0.09); margin-bottom: 24px; cursor: pointer;
+}
+@media (min-width: 820px) { .snp-featured { grid-template-columns: 1.15fr 1fr; } }
+.snp-featured-visual {
+  min-height: 240px; background: linear-gradient(145deg, #064E3B 0%, #047857 65%, #059669 100%);
+  color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 28px; text-align: center; gap: 8px;
+}
+.snp-featured-visual span.big-ico { font-size: 4rem; line-height: 1; }
+.snp-featured-body { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.snp-featured-body h2 { margin: 0; color: var(--emerald-deep); font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.65; }
+.snp-featured-body p { margin: 0; color: var(--ink-muted); font-size: 1rem; }
+
+.snp-grid {
+  display: grid; grid-template-columns: repeat(1, 1fr); gap: 18px; margin-bottom: 28px;
+}
+@media (min-width: 640px) { .snp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .snp-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.snp-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(6,78,59,0.06); display: flex; flex-direction: column; cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.snp-card:hover { transform: translateY(-3px); border-color: var(--emerald); box-shadow: 0 10px 26px rgba(6,78,59,0.12); }
+.snp-cardimg {
+  height: 148px; background: linear-gradient(135deg, #064E3B, #047857);
+  display: flex; align-items: center; justify-content: center; position: relative; color: var(--white);
+}
+.snp-cardimg .ico { font-size: 3.1rem; }
+.snp-chip {
+  position: absolute; top: 10px; right: 10px; background: var(--mint); color: var(--emerald-deep);
+  padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+}
+.snp-card-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.snp-meta { font-size: 0.82rem; color: var(--emerald); font-weight: 700; }
+.snp-card-body h3 { margin: 0; font-size: 1.18rem; color: var(--emerald-deep); line-height: 1.65; }
+.snp-card-ex { margin: 0; font-size: 0.92rem; color: var(--ink-muted); flex: 1; }
+
+.snp-reader-modal {
+  position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.snp-reader-modal.is-open { display: flex; }
+.snp-reader-bg { position: absolute; inset: 0; background: rgba(6,78,59,0.62); backdrop-filter: blur(4px); }
+.snp-reader-box {
+  position: relative; z-index: 1; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+  background: var(--white); border-radius: 20px; padding: 24px; border: 1.5px solid var(--mint-border);
+}
+
+/* Explore More Strip (both News & Sports) */
+.sl-section { margin-top: 32px; }
+.sl-section h2 { color: var(--emerald-deep); margin: 0 0 14px; font-size: 1.45rem; }
+.smd-sl-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px;
+}
+.smd-sl-card {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  color: var(--emerald-deep); font-weight: 700; transition: 0.16s ease;
+}
+.smd-sl-card:hover { background: var(--mint-strong); border-color: var(--emerald); transform: translateY(-2px); }
+
+/* ==========================================================================
+   Sports Page Layout (Mirroring samundri.pk/samundri-sports/)
+   ========================================================================== */
+.smd-tabs-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 12px;
+}
+.smd-tabs-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px;
+  border-radius: 999px; background: var(--mint); border: 1.5px solid var(--mint-border);
+  color: var(--emerald-deep); font-weight: 700; font-size: 0.94rem; cursor: pointer;
+}
+.smd-tabs-pill:hover, .smd-tabs-pill.is-active {
+  background: var(--emerald); border-color: var(--emerald); color: var(--white);
+}
+
+.smd-sport-card {
+  background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 24px;
+  margin-bottom: 20px; box-shadow: 0 6px 22px rgba(6,78,59,0.06);
+  scroll-margin-top: 90px;
+}
+.smd-sport-top {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px;
+  margin-bottom: 14px;
+}
+.smd-sport-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px;
+  border-radius: 999px; background: var(--mint-strong); color: var(--emerald-deep);
+  font-size: 0.84rem; font-weight: 700; margin-bottom: 6px;
+}
+.smd-sport-icon {
+  width: 64px; height: 64px; border-radius: 18px;
+  background: linear-gradient(135deg, #064E3B, #047857);
+  color: var(--white); font-size: 2rem;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.smd-sport-copy h2 { margin: 0 0 6px; color: var(--emerald-deep); font-size: 1.55rem; }
+.smd-sport-copy p { margin: 0; color: var(--ink-muted); max-width: 780px; }
+
+.smd-subsports-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0;
+}
+.smd-subsport-box {
+  background: var(--mint); border: 1px solid var(--mint-border); border-radius: 14px; padding: 14px 16px;
+}
+.smd-subsport-box h3 { margin: 0 0 4px; color: var(--emerald-deep); font-size: 1.15rem; }
+.smd-subsport-box p { margin: 0; color: var(--ink-muted); font-size: 0.94rem; }
+
+.smd-sport-faq details {
+  background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
+.smd-sport-faq summary { font-weight: 700; color: var(--emerald-deep); cursor: pointer; }
+.smd-sport-faq p { margin: 8px 0 0; color: var(--ink-muted); font-size: 0.95rem; }
