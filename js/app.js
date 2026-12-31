@@ -1249,6 +1249,9 @@
       if (e.key === 'Escape') closeAllModals();
     });
     document.getElementById('btnSaved')?.addEventListener('click', openSavedModal);
+    document.getElementById('btnViewDesignerImg')?.addEventListener('click', () => {
+      openModal('imageViewerModal');
+    });
     document.getElementById('savedListBody')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-remove-bm]');
       if (!btn) return;
