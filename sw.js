@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tandlianwala-pk-v4';
+const CACHE_NAME = 'tandlianwala-pk-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
