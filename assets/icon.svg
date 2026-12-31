@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Tandlianwala.pk Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#ECFDF5" stroke-opacity="0.25" stroke-width="2.5"/>
+  <!-- Stylized wheat/leaf + architectural dome representing Tandlianwala agriculture & heritage -->
+  <path d="M64 26c14 14 24 28 24 44a24 24 0 0 1-48 0c0-16 10-30 24-44z" fill="#ECFDF5" fill-opacity="0.16" stroke="#ECFDF5" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M64 38v50" stroke="#ECFDF5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M64 56c-8-2-14-8-16-14 8 0 14 5 16 14z" fill="#ECFDF5"/>
+  <path d="M64 56c8-2 14-8 16-14-8 0-14 5-16 14z" fill="#ECFDF5"/>
+  <path d="M64 72c-9-2-16-8-18-15 9 0 16 6 18 15z" fill="#ECFDF5"/>
+  <path d="M64 72c9-2 16-8 18-15-9 0-16 6-18 15z" fill="#ECFDF5"/>
+  <text x="64" y="109" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.2">TLW.PK</text>
+</svg>
