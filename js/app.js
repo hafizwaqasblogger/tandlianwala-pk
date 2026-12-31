@@ -1742,13 +1742,14 @@
     const bar = document.getElementById('portalIndexBar');
     if (!bar) return;
     const isEn = langCode === 'en';
+    const isPa = langCode === 'pa';
     const items = [
-      { count: '80+', label: isEn ? 'Villages & Chaks' : 'دیہات و چکوک', href: './villages.html' },
-      { count: String(DATA.businesses.length) + '+', label: isEn ? 'Businesses' : 'کاروباری ادارے', href: './business.html' },
-      { count: String(DATA.health.length), label: isEn ? 'Hospitals & Labs' : 'ہسپتال و مراکز', href: './health.html' },
-      { count: String(DATA.education.length) + '+', label: isEn ? 'Colleges & Schools' : 'تعلیمی ادارے', href: './education.html' },
-      { count: String(DATA.news.length + DATA.columns.length), label: isEn ? 'News & Columns' : 'خبریں و کالمز', href: './news.html' },
-      { count: String(DATA.emergency.length), label: isEn ? 'Helplines' : 'ہنگامی نمبرز', href: '#emergency' }
+      { count: '167', label: isEn ? 'Villages & Mauzas' : (isPa ? 'پنڈ تے موضع جات' : 'دیہات و موضع جات'), href: './villages.html' },
+      { count: '28', label: isEn ? 'Union Councils' : (isPa ? 'یونین کونسلاں' : 'یونین کونسلز (3 شہری، 25 دیہی)'), href: './villages.html' },
+      { count: '200+', label: isEn ? 'Schools & Colleges' : (isPa ? 'سکول تے کالجز' : 'سکولز و کالجز'), href: './education.html' },
+      { count: '30+', label: isEn ? 'Hospitals, RHCs & BHUs' : (isPa ? 'ہسپتال تے مراکز' : 'ہسپتال، RHC و BHU'), href: './health.html' },
+      { count: '100+', label: isEn ? 'Markets & Businesses' : (isPa ? 'منڈیاں تے کاروبار' : 'بازار و کاروبار'), href: './business.html' },
+      { count: String(DATA.emergency.length), label: isEn ? 'Emergency Helplines' : (isPa ? 'ہنگامی نمبر' : 'ہنگامی نمبرز'), href: '#emergency' }
     ];
     bar.innerHTML = items
       .map((it) => `<a href="${it.href}" class="portal-index-item"><strong>${esc(it.count)}</strong><span>${esc(it.label)}</span></a>`)
