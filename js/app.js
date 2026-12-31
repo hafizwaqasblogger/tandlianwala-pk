@@ -856,9 +856,14 @@
           </div>
           <h3>${esc(h.name)}</h3>
           <p>${esc(h.desc)}</p>
+          ${h.specialists ? `<div style="font-size:0.82rem;background:var(--mint);border:1px solid var(--mint-border);padding:6px 10px;border-radius:10px;color:var(--emerald-deep);"><strong>شعبے:</strong> ${esc(h.specialists)}</div>` : ''}
           <div class="card-meta">
             <span>📍 ${esc(h.area)}</span>
-            <span>📞 ${esc(h.phone)}</span>
+            <span dir="ltr">📞 ${esc(h.phone)}</span>
+          </div>
+          <div class="card-footer">
+            ${h.mapUrl ? `<a href="${esc(h.mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">📍 لائیو لوکیشن ↗</a>` : ''}
+            ${/^[0-9-]+$/.test(h.phone) ? `<a href="tel:${esc(h.phone.replace(/-/g, ''))}" class="btn btn--outline btn--sm">📞 کال</a>` : ''}
           </div>
         </article>`
       )
@@ -1714,7 +1719,8 @@
 
   // Boot
   function init() {
-    document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+    const yr = document.getElementById('yearSpan');
+    if (yr) yr.textContent = '2027';
     initThemeAndLang();
     initTopMetaBar();
     loadPrayerTimes();
