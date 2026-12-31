@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#064E3B">
+  <meta name="application-name" content="TLW">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TLW">
+  <title>TLW</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./css/app.css?v=1">
+</head>
+<body>
+  <!-- Native-style App Top Bar -->
+  <header class="app-topbar">
+    <div class="app-brand">
+      <img src="./assets/icon.svg" alt="TLW" width="34" height="34">
+      <div>
+        <strong dir="ltr">TLW</strong>
+        <span id="appTopSub">تاندلیانوالہ</span>
+      </div>
+    </div>
+    <div class="app-top-actions">
+      <span class="app-weather-pill" id="appWeatherPill" dir="ltr">☀️ --°C</span>
+      <button type="button" class="app-icon-btn" id="appOpenEmergency" aria-label="ہنگامی نمبرز">🚨</button>
+    </div>
+  </header>
+
+  <!-- App Screens Container (Single-Page Native Tab Navigation) -->
+  <main class="app-main" id="appMain">
+
+    <!-- TAB: HOME -->
+    <section class="app-screen is-active" data-screen="home">
+      <div class="app-date-strip">
+        <span id="appDayDate">جمعرات • 31 دسمبر 2026</span>
+        <span id="appHijriDate">21 رجب 1448</span>
+      </div>
+
+      <div class="app-search-box">
+        <input type="search" id="appSearchInput" placeholder="چک نمبر، دکان، ہسپتال یا خبر تلاش کریں...">
+      </div>
+      <div id="appSearchResults" class="app-list" style="display:none;margin-bottom:14px;"></div>
+
+      <div class="app-quick-grid">
+        <button type="button" class="app-tile" data-go="villages"><span>🌾</span><strong>دیہات و یو سی</strong></button>
+        <button type="button" class="app-tile" data-go="business"><span>🏪</span><strong>بزنس ڈائریکٹری</strong></button>
+        <button type="button" class="app-tile" data-go="updates"><span>📰</span><strong>تازہ خبریں</strong></button>
+        <button type="button" class="app-tile" data-go="profile"><span>👤</span><strong>میرا اکاؤنٹ</strong></button>
+        <button type="button" class="app-tile" data-go="emergency"><span>🚨</span><strong>ہنگامی نمبرز</strong></button>
+        <a class="app-tile" href="https://www.google.com/maps/search/?api=1&query=Tandlianwala,Punjab,Pakistan" target="_blank" rel="noopener noreferrer"><span>🗺️</span><strong>گوگل میپس</strong></a>
+      </div>
+
+      <div class="app-section-head">
+        <h2>تازہ اپڈیٹس</h2>
+        <button type="button" class="app-link-btn" data-go="updates">سب دیکھیں ←</button>
+      </div>
+      <div id="appHomeNews" class="app-list"></div>
+
+      <div class="app-footer-credit" dir="ltr">
+        <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" width="26" height="26">
+          <span>Design by <strong>Ijaz Ahmad Wattoo</strong></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TAB: VILLAGES -->
+    <section class="app-screen" data-screen="villages">
+      <h2 class="app-screen-title">دیہات اور یونین کونسلز</h2>
+      <div class="app-search-box">
+        <input type="search" id="appVillageFilter" placeholder="چک نمبر یا گاؤں تلاش کریں (مثلاً 543)...">
+      </div>
+      <div id="appVillagesList" class="app-list"></div>
+    </section>
+
+    <!-- TAB: BUSINESS -->
+    <section class="app-screen" data-screen="business">
+      <h2 class="app-screen-title">بزنس ڈائریکٹری تاندلیانوالہ</h2>
+      <div class="app-search-box">
+        <input type="search" id="appBizFilter" placeholder="دکان، بینک، فارمیسی یا علاقہ تلاش کریں...">
+      </div>
+      <div id="appBusinessList" class="app-list"></div>
+    </section>
+
+    <!-- TAB: UPDATES / NEWS -->
+    <section class="app-screen" data-screen="updates">
+      <h2 class="app-screen-title">تازہ خبریں اور کالمز</h2>
+      <div id="appUpdatesList" class="app-list"></div>
+    </section>
+
+    <!-- TAB: EMERGENCY -->
+    <section class="app-screen" data-screen="emergency">
+      <h2 class="app-screen-title">🚨 ہنگامی اور عوامی نمبرز</h2>
+      <div id="appEmergencyList" class="app-emergency-grid"></div>
+    </section>
+
+    <!-- TAB: PROFILE / ACCOUNT (Sign Up + OTP 60s Countdown) -->
+    <section class="app-screen" data-screen="profile">
+      <h2 class="app-screen-title">TLW اکاؤنٹ / پروفائل</h2>
+
+      <form id="appSignupForm" class="app-card" novalidate>
+        <div class="app-upload-row">
+          <div class="app-shop-thumb" id="appShopThumb"><span>🏪</span></div>
+          <div>
+            <label for="appShopImg" class="app-btn-soft">📷 دکان کی تصویر</label>
+            <input type="file" id="appShopImg" accept="image/*" hidden>
+            <div class="app-muted">JPG / PNG / WebP</div>
+          </div>
+        </div>
+        <div class="app-field"><label>Original Full Name *</label><input type="text" id="apFullName" placeholder="پورا اصل نام" required></div>
+        <div class="app-field"><label>Shop Name *</label><input type="text" id="apShopName" placeholder="دکان کا نام" required></div>
+        <div class="app-field"><label>Gmail *</label><input type="email" id="apGmail" dir="ltr" placeholder="example@gmail.com" required></div>
+        <div class="app-field"><label>Phone Number *</label><input type="tel" id="apPhone" dir="ltr" placeholder="0300-1234567" required></div>
+        <div class="app-field"><label>Shop Address *</label><input type="text" id="apAddress" placeholder="مکمل پتہ، تاندلیانوالہ" required></div>
+        <div class="app-radio-row">
+          <label><input type="radio" name="apVerifyVia" value="phone" checked> 📱 SMS OTP</label>
+          <label><input type="radio" name="apVerifyVia" value="gmail"> 📧 Gmail OTP</label>
+        </div>
+        <div id="appSignupErr" class="app-err"></div>
+        <button type="submit" class="app-btn-primary">OTP حاصل کریں</button>
+      </form>
+
+      <div id="appOtpCard" class="app-card" style="display:none;text-align:center;">
+        <p id="appOtpSentText" style="margin:0 0 10px;font-weight:700;"></p>
+        <div class="app-timer-pill" id="appOtpTimer" dir="ltr">Please Wait 1 Minutes <span>60</span></div>
+        <div id="appOtpDemo" class="app-demo-box"></div>
+        <input type="text" id="appOtpInput" class="app-otp-input" maxlength="6" inputmode="numeric" dir="ltr" placeholder="------">
+        <div id="appOtpErr" class="app-err"></div>
+        <button type="button" id="appBtnVerifyOtp" class="app-btn-primary">✅ Verify OTP</button>
+        <button type="button" id="appBtnResendOtp" class="app-btn-soft" style="width:100%;margin-top:8px;" disabled>دوبارہ OTP بھیجیں</button>
+      </div>
+
+      <div id="appProfileCard" class="app-card" style="display:none;"></div>
+    </section>
+  </main>
+
+  <!-- Native Bottom Tab Bar -->
+  <nav class="app-bottom-nav" aria-label="TLW App Navigation">
+    <button type="button" class="app-tab is-active" data-go="home"><span>🏠</span><span>ہوم</span></button>
+    <button type="button" class="app-tab" data-go="villages"><span>🌾</span><span>دیہات</span></button>
+    <button type="button" class="app-tab" data-go="business"><span>🏪</span><span>کاروبار</span></button>
+    <button type="button" class="app-tab" data-go="updates"><span>📰</span><span>اپڈیٹس</span></button>
+    <button type="button" class="app-tab" data-go="profile"><span>👤</span><span>پروفائل</span></button>
+  </nav>
+
+  <!-- Detail Sheet Modal -->
+  <div id="appSheet" class="app-sheet" role="dialog" aria-modal="true">
+    <div class="app-sheet-bg" id="appSheetCloseBg"></div>
+    <div class="app-sheet-box">
+      <div class="app-sheet-head">
+        <h3 id="appSheetTitle"></h3>
+        <button type="button" class="app-icon-btn" id="appSheetClose" style="color:#064E3B;background:#ECFDF5;">✕</button>
+      </div>
+      <div id="appSheetBody"></div>
+    </div>
+  </div>
+
+  <div id="appToast" class="app-toast"></div>
+
+  <script src="./js/data.js?v=12" defer></script>
+  <script src="./js/tlw-app.js?v=1" defer></script>
+</body>
+</html>
