@@ -7,15 +7,15 @@
 }
 
 :root {
-  --primary: #2FB463;
-  --deep: #121314;
+  --primary: #047857;
+  --deep: #064E3B;
   --ember: #E0181B;
-  --mint: #F2FBF5;
-  --mint-strong: #DCF5E6;
+  --mint: #ECFDF5;
+  --mint-strong: #D1FAE5;
   --white: #FFFFFF;
-  --ink: #121314;
-  --muted: #3E464B;
-  --border: #D9E2DC;
+  --ink: #0F2A22;
+  --muted: #4A6A60;
+  --border: #D6E8E1;
   --font: 'Jameel Noori Nastaleeq', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
 }
 
