@@ -163,6 +163,102 @@ textarea:focus-visible {
   box-shadow: 0 6px 24px rgba(6, 78, 59, 0.22);
 }
 
+/* Top Auto Date & Live Weather Utility Bar */
+.meta-topbar {
+  background: #04382A;
+  border-bottom: 1px solid rgba(236, 253, 245, 0.22);
+  color: var(--mint);
+  font-size: 0.86rem;
+}
+
+.meta-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-height: 40px;
+  padding-block: 4px;
+  flex-wrap: wrap;
+}
+
+.meta-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.meta-day {
+  color: var(--white);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.meta-item {
+  color: var(--mint);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meta-sep {
+  color: #34D399;
+  font-size: 0.56rem;
+  opacity: 0.88;
+}
+
+.meta-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  color: var(--white);
+  padding: 2px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.meta-weather:hover {
+  background: var(--emerald);
+  border-color: var(--mint-border);
+}
+
+.meta-weather-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.meta-weather-temp {
+  font-weight: 800;
+  color: var(--white);
+}
+
+.meta-weather-desc {
+  color: var(--mint-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .meta-topbar-inner {
+    justify-content: center;
+    text-align: center;
+    padding-block: 6px;
+  }
+  .meta-dates {
+    justify-content: center;
+    font-size: 0.78rem;
+    gap: 4px 7px;
+  }
+  .meta-day {
+    font-size: 0.94rem;
+  }
+}
+
 .topbar {
   border-bottom: 1px solid rgba(236, 253, 245, 0.14);
 }
@@ -778,7 +874,7 @@ textarea:focus-visible {
    ========================================================================== */
 .section {
   padding-block: 44px;
-  scroll-margin-top: 132px;
+  scroll-margin-top: 172px;
 }
 
 .section--white {
