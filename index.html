@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org https://api.open-meteo.com; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; media-src 'self' https:; connect-src 'self' https://*.tile.openstreetmap.org https://api.open-meteo.com https://api.aladhan.com; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
 
   <!-- Primary SEO -->
   <title>TLW — Tandlianwala.pk | تاندلیانوالہ ڈائریکٹری، دیہات اور کاروبار</title>
@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="./css/styles.css?v=12">
+  <link rel="stylesheet" href="./css/styles.css?v=16">
 
   <!-- Rich Structured Data (JSON-LD) for Google SEO -->
   <script type="application/ld+json">
@@ -165,6 +165,15 @@
           <span class="meta-weather-temp" id="weatherTemp" dir="ltr">--°C</span>
           <span class="meta-weather-desc" id="weatherDesc">لوڈ ہو رہا ہے</span>
         </button>
+
+        <div class="meta-controls" role="group" aria-label="زبان اور تھیم">
+          <select id="langSelect" class="meta-lang-select" aria-label="زبان منتخب کریں">
+            <option value="ur">اردو</option>
+            <option value="en">English</option>
+            <option value="pa">پنجابی</option>
+          </select>
+          <button type="button" id="btnThemeToggle" class="meta-theme-btn" aria-label="ڈارک یا لائٹ موڈ تبدیل کریں" title="Light / Dark Mode">🌙</button>
+        </div>
       </div>
     </div>
 
@@ -260,13 +269,20 @@
        ======================================================================== -->
   <main id="main-content">
 
-    <!-- HERO SECTION -->
-    <section id="top" class="hero">
+    <!-- HERO SECTION (dgkhan.pk style full-bleed background video + animated emerald layer) -->
+    <section id="top" class="hero hero--video">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata">
+          <source src="./assets/tandlianwala-hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-fallback"></div>
+        <div class="hero-video-overlay"></div>
+      </div>
       <div class="container hero-inner">
         <div>
-          <span class="hero-badge">📍 ضلع فیصل آباد، پنجاب، پاکستان • پوسٹل کوڈ 37150</span>
-          <h1>تحصیل تاندلیانوالہ کی مکمل ڈائریکٹری — دیہات، کاروبار، تعلیم، صحت اور خبریں</h1>
-          <p class="hero-desc">
+          <span class="hero-badge" id="i18nHeroBadge">📍 ضلع فیصل آباد، پنجاب، پاکستان • پوسٹل کوڈ 37150</span>
+          <h1 id="i18nHeroTitle">تحصیل تاندلیانوالہ کی مکمل ڈائریکٹری — دیہات، کاروبار، تعلیم، صحت اور خبریں</h1>
+          <p class="hero-desc" id="i18nHeroDesc">
             Tandlianwala.pk تاندلیانوالہ شہر اور 28 یونین کونسلز کا مستند اردو ڈیجیٹل پورٹل ہے۔ اپنے چک نمبر، مقامی دکانوں، گورنمنٹ کالجز، ہسپتالوں، نقشہ اور تازہ خبروں کو سیکنڈوں میں تلاش کریں۔
           </p>
 
@@ -298,6 +314,77 @@
             <a href="#submit" class="hero-quick-link hero-quick-link--outline">➕ کاروبار درج کریں</a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- SMART CITY PORTAL EXTRAS (Inspired by dgkhan.pk, kotaddu.com, kamalia.pk) -->
+    <!-- 1. LIVE PRAYER TIMES STRIP -->
+    <section id="prayers" class="section section--white" style="padding-block:28px;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom:14px;">
+          <div>
+            <span class="section-kicker" id="i18nPrayerKicker">لائیو اوقات</span>
+            <h2 id="i18nPrayerTitle">🕌 نماز کے اوقات — تاندلیانوالہ</h2>
+          </div>
+          <span class="pill" id="prayerDateLabel">آج کا شیڈول</span>
+        </div>
+        <div class="prayer-grid" id="prayerGrid">
+          <div class="prayer-card"><span>فجر</span><strong id="prFajr" dir="ltr">--:--</strong></div>
+          <div class="prayer-card"><span>طلوع آفتاب</span><strong id="prSunrise" dir="ltr">--:--</strong></div>
+          <div class="prayer-card"><span>ظہر</span><strong id="prDhuhr" dir="ltr">--:--</strong></div>
+          <div class="prayer-card"><span>عصر</span><strong id="prAsr" dir="ltr">--:--</strong></div>
+          <div class="prayer-card"><span>مغرب</span><strong id="prMaghrib" dir="ltr">--:--</strong></div>
+          <div class="prayer-card"><span>عشاء</span><strong id="prIsha" dir="ltr">--:--</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GOVERNMENT OFFICES DIRECTORY (Inspired by dgkhan.pk & kotaddu.com) -->
+    <section id="govt" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">سرکاری سہولیات</span>
+            <h2 id="i18nGovtTitle">🏛️ سرکاری دفاتر ڈائریکٹری — تاندلیانوالہ</h2>
+            <p>تحصیل انتظامیہ، میونسپل کمیٹی، پولیس، نادرا اور عوامی خدمات کے اہم دفاتر</p>
+          </div>
+        </div>
+        <div class="cards-grid">
+          <article class="card"><span class="pill">انتظامیہ</span><h3>اسسٹنٹ کمشنر (AC) آفس تاندلیانوالہ</h3><p>تحصیل انتظامی امور، پرائس کنٹرول اور عوامی شکایات کا مرکز۔</p></article>
+          <article class="card"><span class="pill">بلدیات</span><h3>میونسپل کمیٹی تاندلیانوالہ</h3><p>صفائی، واٹر سپلائی، اسٹریٹ لائٹس اور پیدائش/وفات رجسٹریشن۔</p></article>
+          <article class="card"><span class="pill">پولیس</span><h3>پولیس اسٹیشن سٹی تاندلیانوالہ</h3><p>قانون نافذ کرنے والے ادارے اور تحفظ۔ ایمرجنسی: <strong>15</strong></p></article>
+          <article class="card"><span class="pill">شناخت</span><h3>نادرا رجسٹریشن سینٹر تاندلیانوالہ</h3><p>قومی شناختی کارڈ، فیملی رجسٹریشن سرٹیفکیٹ (FRC) اور بایومیٹرک۔</p></article>
+          <article class="card"><span class="pill">زمین</span><h3>پنجاب لینڈ ریکارڈ سینٹر (اراضی سینٹر)</h3><p>کمپیوٹرائزڈ فرد ملکیت، انتقال اور زرعی زمینوں کا ریکارڈ۔</p></article>
+          <article class="card"><span class="pill">بجلی / ڈاک</span><h3>فیسکو سب ڈویژن & پوسٹ آفس (37150)</h3><p>بجلی شکایات: <strong>118</strong> • جنرل پوسٹ آفس کوڈ: <strong>37150</strong></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WAFAT ANNOUNCEMENTS, MANDI RATES & PLACES (Inspired by kamalia.pk & kotaddu.com) -->
+    <section id="community" class="section section--white">
+      <div class="container">
+        <div class="city-grid">
+          <div class="info-panel">
+            <h3>🕊️ وفات و تعزیت اعلانات (Community Board)</h3>
+            <p style="font-size:0.9rem;color:var(--ink-muted);">تاندلیانوالہ شہر اور دیہات میں کسی بھی وفات، نمازِ جنازہ یا اجتماعی دعا کا اعلان یہاں مفت شامل کروائیں۔</p>
+            <div style="background:var(--mint);border:1px dashed var(--mint-border);border-radius:12px;padding:12px;margin-top:10px;">
+              <strong>اعلان بھیجنے کے لیے:</strong> نیچے موجود فارم یا واٹس ایپ کے ذریعے مرحوم کا نام، چک نمبر/محلہ اور نمازِ جنازہ کا وقت ارسال کریں۔
+            </div>
+            <div style="margin-top:12px;"><a href="#submit" class="btn btn--primary btn--sm">➕ نیا اعلان بھیجیں</a></div>
+          </div>
+          <div class="info-panel">
+            <h3>🌾 غلہ منڈی تاندلیانوالہ & پراپرٹی</h3>
+            <table class="facts-table">
+              <tbody>
+                <tr><th>اہم زرعی فصلیں</th><td>گنا، گندم، مکئی، دھان</td></tr>
+                <tr><th>مرکزی منڈی</th><td>غلہ منڈی تاندلیانوالہ</td></tr>
+                <tr><th>صنعتی پہچان</th><td>تاندلیانوالہ شوگر ملز (TSML)</td></tr>
+                <tr><th>پراپرٹی اپڈیٹ</th><td>شہری پلاٹس و زرعی رقبے (جلد)</td></tr>
+                <tr><th>مشہور مقامات</th><td>دریائے راوی پل، ریلوے سٹیشن TLW</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -850,7 +937,7 @@
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="./js/data.js?v=12" defer></script>
-  <script src="./js/app.js?v=12" defer></script>
+  <script src="./js/data.js?v=16" defer></script>
+  <script src="./js/app.js?v=16" defer></script>
 </body>
 </html>
