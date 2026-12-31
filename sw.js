@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tandlianwala-pk-v5';
+const CACHE_NAME = 'tandlianwala-pk-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/data.js',
-  './js/app.js',
+  './css/styles.css?v=6',
+  './js/data.js?v=6',
+  './js/app.js?v=6',
   './manifest.json',
   './assets/icon.svg',
   './assets/icon-maskable.svg'
