@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="./css/styles.css?v=30">
+  <link rel="stylesheet" href="./css/styles.css?v=31">
 
   <!-- Rich Structured Data (JSON-LD) for Google SEO -->
   <script type="application/ld+json">
@@ -206,9 +206,9 @@
             <span id="headerProfileAvatar" class="header-profile-icon">👤</span>
             <span id="headerProfileLabel" class="hide-xs" data-i18n="btnAccount">اکاؤنٹ</span>
           </button>
-          <button type="button" id="btnSaved" class="btn-header" aria-label="محفوظ شدہ فہرست">
-            <span>🔖</span>
-            <span id="savedCount" class="badge-count">0</span>
+          <button type="button" id="btnQuickDir" class="btn-header btn-quick-dir" aria-label="فوری زمرہ جات مینیو" aria-expanded="false" aria-controls="quickDirPanel" title="تحصیل تاندلیانوالہ کے تمام زمرہ جات">
+            <span id="quickDirIcon" aria-hidden="true">☰</span>
+            <span class="hide-xs" data-i18n="btnMenu">مینیو</span>
           </button>
           <button type="button" id="btnInstallApp" class="btn-header btn-header--primary">
             <span>📲</span>
@@ -217,6 +217,55 @@
           <button type="button" id="btnMenuOpen" class="btn-menu-toggle" aria-label="مینیو کھولیں" aria-expanded="false">
             ☰
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Quick Directory Mega Panel (Moved from homepage into Top Bar) -->
+    <div id="quickDirPanel" class="qdir-dropdown" role="region" aria-label="فوری زمرہ جات اور روابط" hidden>
+      <div class="container">
+        <div class="qdir-dropdown-head">
+          <strong data-i18n="qdPanelTitle">تحصیل تاندلیانوالہ — تمام زمرہ جات اور روابط</strong>
+          <button type="button" id="btnQuickDirClose" class="icon-btn" aria-label="مینیو بند کریں">✕</button>
+        </div>
+        <div class="qdir-grid" id="quickDirectory">
+          <div class="qdir-col">
+            <div class="qdir-head"><span class="qdir-ico">🏙️</span><span data-i18n="qdCol1">تحصیل تاندلیانوالہ</span></div>
+            <ul class="qdir-list">
+              <li><a href="./city.html"><span>🗺️</span> تحصیل تاندلیانوالہ</a></li>
+              <li><a href="./villages.html"><span>🏡</span> دیہات</a></li>
+              <li><a href="./business.html"><span>🏪</span> کاروبار</a></li>
+              <li><a href="./business.html"><span>🏬</span> بزنس ڈائریکٹری</a></li>
+              <li><a href="./education.html"><span>🎓</span> تعلیم</a></li>
+              <li><a href="./health.html"><span>🏥</span> صحت</a></li>
+              <li><a href="./sports.html"><span>🏏</span> کھیل</a></li>
+              <li><a href="./culture.html"><span>🎭</span> ثقافت</a></li>
+            </ul>
+          </div>
+          <div class="qdir-col">
+            <div class="qdir-head"><span class="qdir-ico">📢</span><span data-i18n="qdCol2">اہم معلومات</span></div>
+            <ul class="qdir-list">
+              <li><a href="./news.html"><span>📣</span> خبریں</a></li>
+              <li><a href="./villages.html"><span>🌾</span> گاؤں اور یونین کونسلز</a></li>
+              <li><a href="./business.html"><span>📋</span> کاروبار ڈائریکٹری</a></li>
+              <li><a href="./health.html"><span>💊</span> ہسپتال اور کلینکس</a></li>
+              <li><a href="./education.html"><span>🏫</span> اسکول اور کالجز</a></li>
+              <li><a href="./sports.html"><span>⚽</span> کھیل کے میدان</a></li>
+              <li><a href="./columns.html"><span>✒️</span> کالمز اور تجزیے</a></li>
+            </ul>
+          </div>
+          <div class="qdir-col">
+            <div class="qdir-head"><span class="qdir-ico">🔗</span><span data-i18n="qdCol3">فوری روابط</span></div>
+            <ul class="qdir-list">
+              <li><a href="#top"><span>🏠</span> ہوم پیج</a></li>
+              <li><a href="./city.html"><span>ℹ️</span> تاندلیانوالہ کے بارے میں</a></li>
+              <li><a href="./culture.html"><span>🎨</span> روایات و ثقافت</a></li>
+              <li><a href="./news.html"><span>🔔</span> تازہ اپڈیٹس</a></li>
+              <li><a href="./map.html"><span>📍</span> لائیو GPS نقشہ</a></li>
+              <li><a href="./app.html"><span>📲</span> TLW موبائل ایپ</a></li>
+              <li><a href="./emergency.html"><span>🚨</span> ہنگامی نمبرز</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -339,47 +388,6 @@
         </div>
         <!-- Live Portal Data Management Summary Bar (Inspired by dgkhan.pk & kotaddu.com) -->
         <div class="portal-index-bar" id="portalIndexBar" aria-label="Portal Directory Summary"></div>
-
-        <!-- 3-Column Clean Quick Directory Panel (Names & Links Only — Matching Screenshot) -->
-        <div class="qdir-grid" id="quickDirectory" aria-label="فوری زمرہ جات اور روابط">
-          <div class="qdir-col">
-            <div class="qdir-head"><span class="qdir-ico">🏙️</span><span data-i18n="qdCol1">تحصیل تاندلیانوالہ</span></div>
-            <ul class="qdir-list">
-              <li><a href="./city.html"><span>🗺️</span> تحصیل تاندلیانوالہ</a></li>
-              <li><a href="./villages.html"><span>🏡</span> دیہات</a></li>
-              <li><a href="./business.html"><span>🏪</span> کاروبار</a></li>
-              <li><a href="./business.html"><span>🏬</span> بزنس ڈائریکٹری</a></li>
-              <li><a href="./education.html"><span>🎓</span> تعلیم</a></li>
-              <li><a href="./health.html"><span>🏥</span> صحت</a></li>
-              <li><a href="./sports.html"><span>🏏</span> کھیل</a></li>
-              <li><a href="./culture.html"><span>🎭</span> ثقافت</a></li>
-            </ul>
-          </div>
-          <div class="qdir-col">
-            <div class="qdir-head"><span class="qdir-ico">📢</span><span data-i18n="qdCol2">اہم معلومات</span></div>
-            <ul class="qdir-list">
-              <li><a href="./news.html"><span>📣</span> خبریں</a></li>
-              <li><a href="./villages.html"><span>🌾</span> گاؤں اور یونین کونسلز</a></li>
-              <li><a href="./business.html"><span>📋</span> کاروبار ڈائریکٹری</a></li>
-              <li><a href="./health.html"><span>💊</span> ہسپتال اور کلینکس</a></li>
-              <li><a href="./education.html"><span>🏫</span> اسکول اور کالجز</a></li>
-              <li><a href="./sports.html"><span>⚽</span> کھیل کے میدان</a></li>
-              <li><a href="./columns.html"><span>✒️</span> کالمز اور تجزیے</a></li>
-            </ul>
-          </div>
-          <div class="qdir-col">
-            <div class="qdir-head"><span class="qdir-ico">🔗</span><span data-i18n="qdCol3">فوری روابط</span></div>
-            <ul class="qdir-list">
-              <li><a href="#top"><span>🏠</span> ہوم پیج</a></li>
-              <li><a href="./city.html"><span>ℹ️</span> تاندلیانوالہ کے بارے میں</a></li>
-              <li><a href="./culture.html"><span>🎨</span> روایات و ثقافت</a></li>
-              <li><a href="./news.html"><span>🔔</span> تازہ اپڈیٹس</a></li>
-              <li><a href="./map.html"><span>📍</span> لائیو GPS نقشہ</a></li>
-              <li><a href="./app.html"><span>📲</span> TLW موبائل ایپ</a></li>
-              <li><a href="./emergency.html"><span>🚨</span> ہنگامی نمبرز</a></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -982,7 +990,7 @@
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="./js/data.js?v=29" defer></script>
-  <script src="./js/app.js?v=29" defer></script>
+  <script src="./js/data.js?v=31" defer></script>
+  <script src="./js/app.js?v=31" defer></script>
 </body>
 </html>
