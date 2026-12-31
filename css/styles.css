@@ -1813,6 +1813,245 @@ textarea:focus-visible {
   display: block;
 }
 
+/* ==========================================================================
+   Universal Multi-Device Responsive Polish
+   (Small Phones, Large Phones, Tablets, Laptops, Wide PC Monitors)
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(4, 120, 87, 0.14);
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+button, a, summary, select, input {
+  touch-action: manipulation;
+}
+
+.card, .hub-card, .info-panel, .form-card, .news-featured, .news-item-card, .hero-stats-panel, .filter-bar > * {
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Fluid Container on Wide PC / 1440p+ Monitors */
+@media (min-width: 1440px) {
+  :root {
+    --max-w: 1380px;
+  }
+  .section {
+    padding-block: 54px;
+  }
+  .hub-grid {
+    gap: 20px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Laptop Breakpoint (1024px - 1220px): keep all 9 nav links crisp on 1 row */
+@media (min-width: 1024px) and (max-width: 1220px) {
+  .desktop-nav {
+    gap: 2px;
+  }
+  .nav-link {
+    font-size: 0.84rem;
+    padding: 6px 8px;
+  }
+  .brand-title {
+    font-size: 1.05rem;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+  }
+  .btn-header {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Tablet Breakpoint (640px - 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero {
+    padding-block: 36px 42px;
+  }
+  .hero-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .hero-quick-links {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .emergency-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .map-frame {
+    min-height: 360px;
+  }
+  .section {
+    padding-block: 38px;
+    scroll-margin-top: 162px;
+  }
+  .modal-box {
+    max-width: 620px;
+  }
+}
+
+/* Mobile Phones (<= 639px) */
+@media (max-width: 639px) {
+  body {
+    font-size: 15px;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  .container {
+    padding-inline: max(12px, env(safe-area-inset-left));
+  }
+  .topbar-inner {
+    min-height: 60px;
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .brand-title {
+    font-size: 1rem;
+  }
+  .brand-sub {
+    font-size: 0.7rem;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .btn-header {
+    padding: 6px 8px;
+    min-height: 38px;
+  }
+  .btn-menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+  .header-news__label {
+    font-size: 0.78rem;
+    padding: 3px 10px;
+  }
+  .header-news__item {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+  }
+  .hero {
+    padding-block: 26px 32px;
+  }
+  .hero-badge {
+    font-size: 0.76rem;
+    padding: 4px 10px;
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+    line-height: 1.75;
+  }
+  .hero-desc {
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+  }
+  .hero-search-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+  .hero-stats-panel {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+  .stat-box {
+    padding: 10px 8px;
+  }
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  .section {
+    padding-block: 30px;
+    scroll-margin-top: 168px;
+  }
+  .section-head {
+    margin-bottom: 16px;
+  }
+  .info-panel, .form-card, .news-featured {
+    padding: 18px;
+    border-radius: var(--radius-md);
+  }
+  .facts-table th, .facts-table td {
+    font-size: 0.84rem;
+    padding: 8px 4px;
+  }
+  .map-frame {
+    min-height: 280px;
+  }
+  .landmark-list {
+    max-height: 260px;
+  }
+  .emergency-number {
+    font-size: 1.32rem;
+  }
+  .btn, .chip, .filter-input, .filter-select, .form-control {
+    min-height: 42px;
+  }
+  .chip-row {
+    gap: 6px;
+  }
+  .chip {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  .modal-box {
+    padding: 18px;
+    max-height: 92vh;
+    border-radius: var(--radius-md);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Very Small Phones (<= 420px): hide install button label, keep icon crisp */
+@media (max-width: 420px) {
+  #btnInstallApp span:last-child {
+    display: none;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .meta-sep:nth-of-type(6) {
+    display: none;
+  }
+  .emergency-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .emergency-card {
+    padding: 12px 8px;
+  }
+  .hero-quick-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Friendly */
+@media print {
+  .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    padding-bottom: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .header-news__track {
     animation: none;
