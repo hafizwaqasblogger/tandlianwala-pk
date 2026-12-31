@@ -3162,6 +3162,78 @@ html[data-theme="dark"] body {
   background: #07120E !important;
 }
 
+/* Fast Right-to-Left Red Pill Hover Effect (#E0181B fill, #FFFFFF text) */
+.nav-link,
+.hub-card,
+.chip,
+.quick-tag,
+.smd-tabs-pill,
+.footer-links a {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.16s ease, border-color 0.16s ease !important;
+}
+
+.nav-link::before,
+.chip::before,
+.quick-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.nav-link:hover,
+.chip:hover,
+.quick-tag:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+  background: transparent !important;
+}
+
+.nav-link:hover::before,
+.chip:hover::before,
+.quick-tag:hover::before {
+  transform: scaleX(1);
+}
+
+.hub-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: var(--radius-md);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.hub-card:hover {
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
+.hub-card:hover::before {
+  transform: scaleX(1);
+}
+
+.hub-card:hover h3,
+.hub-card:hover p {
+  color: #FFFFFF !important;
+}
+
+.hub-card:hover .hub-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
