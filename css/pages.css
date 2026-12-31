@@ -8,16 +8,16 @@
 }
 
 :root {
-  --emerald: #2FB463;
-  --emerald-deep: #121314;
+  --emerald: #047857;
+  --emerald-deep: #064E3B;
   --ember: #E0181B;
-  --mint: #F2FBF5;
-  --mint-strong: #DCF5E6;
-  --mint-border: #9CE0B7;
+  --mint: #ECFDF5;
+  --mint-strong: #D1FAE5;
+  --mint-border: #A7F3D0;
   --white: #FFFFFF;
-  --ink: #121314;
-  --ink-muted: #33393D;
-  --border: #D9E2DC;
+  --ink: #0F2A22;
+  --ink-muted: #3A5A50;
+  --border: #D6E8E1;
   --font: 'Jameel Noori Nastaleeq', 'Noto Sans Arabic', 'Segoe UI', serif;
   --max-w: 1240px;
 }
