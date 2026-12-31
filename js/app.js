@@ -1602,38 +1602,131 @@
     ur: {
       dir: 'rtl',
       lang: 'ur',
+      brandSub: 'تحصیل تاندلیانوالہ، ضلع فیصل آباد',
+      navCity: 'شہر',
+      navVillages: 'دیہات',
+      navBusiness: 'کاروبار',
+      navEducation: 'تعلیم',
+      navHealth: 'صحت',
+      navNews: 'خبریں',
+      navColumns: 'کالمز',
+      navSports: 'کھیل',
+      navCulture: 'ثقافت',
+      navMap: 'لائیو نقشہ',
+      btnAccount: 'اکاؤنٹ',
+      btnInstall: 'ایپ انسٹال',
+      tickerLabel: 'تازہ اپڈیٹس',
       heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • پوسٹل کوڈ 37150',
       heroTitle: 'تحصیل تاندلیانوالہ کی مکمل ڈائریکٹری — دیہات، کاروبار، تعلیم، صحت اور خبریں',
       heroDesc: 'Tandlianwala.pk تاندلیانوالہ شہر اور 28 یونین کونسلز کا مستند اردو ڈیجیٹل پورٹل ہے۔ اپنے چک نمبر، مقامی دکانوں، گورنمنٹ کالجز، ہسپتالوں، نقشہ اور تازہ خبروں کو سیکنڈوں میں تلاش کریں۔',
       searchPlaceholder: 'مثال: غلہ منڈی، ماموں کانجن، چک 543، شوگر مل، THQ ہسپتال...',
       searchBtn: '🔍 تلاش کریں',
+      statsTitle: 'تحصیل تاندلیانوالہ ایک نظر میں',
+      qlBusiness: '🏪 بزنس ڈائریکٹری',
+      qlVillages: '🌾 دیہات و یو سی',
+      qlMap: '🗺️ شہر کا نقشہ',
+      qlSubmit: '➕ کاروبار درج کریں',
       prayerKicker: 'لائیو اوقات',
       prayerTitle: '🕌 نماز کے اوقات — تاندلیانوالہ',
-      govtTitle: '🏛️ سرکاری دفاتر ڈائریکٹری — تاندلیانوالہ'
+      prFajrLbl: 'فجر',
+      prSunriseLbl: 'طلوع آفتاب',
+      prDhuhrLbl: 'ظہر',
+      prAsrLbl: 'عصر',
+      prMaghribLbl: 'مغرب',
+      prIshaLbl: 'عشاء',
+      govtTitle: '🏛️ سرکاری دفاتر ڈائریکٹری — تاندلیانوالہ',
+      bnHome: 'ہوم',
+      bnVillages: 'دیہات',
+      bnBusiness: 'کاروبار',
+      bnUpdates: 'اپڈیٹس',
+      bnMap: 'نقشہ',
+      bnEmergency: 'ایمرجنسی'
     },
     en: {
       dir: 'ltr',
       lang: 'en',
+      brandSub: 'Tehsil Tandlianwala, District Faisalabad',
+      navCity: 'City',
+      navVillages: 'Villages',
+      navBusiness: 'Business',
+      navEducation: 'Education',
+      navHealth: 'Health',
+      navNews: 'News',
+      navColumns: 'Columns',
+      navSports: 'Sports',
+      navCulture: 'Culture',
+      navMap: 'Live Map',
+      btnAccount: 'Account',
+      btnInstall: 'Install App',
+      tickerLabel: 'Updates',
       heroBadge: '📍 District Faisalabad, Punjab, Pakistan • Postal Code 37150',
-      heroTitle: 'Complete Digital Portal of Tehsil Tandlianwala — Villages, Business, Education & News',
-      heroDesc: 'Tandlianwala.pk is the official community directory for Tandlianwala City and 28 Union Councils. Find Chak numbers, local businesses, colleges, THQ Hospital, live map, and updates in seconds.',
+      heroTitle: 'Discover Tandlianwala — City Portal, Villages, Businesses & Public Services',
+      heroDesc: 'Tandlianwala.pk is the modern digital city portal for Tehsil Tandlianwala and its 28 Union Councils. Browse Chak directories, local businesses, hospitals, colleges, live maps, and community updates in one place.',
       searchPlaceholder: 'Search Ghalla Mandi, Mamu Kanjan, Chak 543, Sugar Mill, THQ Hospital...',
       searchBtn: '🔍 Search',
+      statsTitle: 'Tandlianwala at a Glance',
+      qlBusiness: '🏪 Business Directory',
+      qlVillages: '🌾 Villages & UCs',
+      qlMap: '🗺️ Live City Map',
+      qlSubmit: '➕ Add Listing',
       prayerKicker: 'Live Timings',
       prayerTitle: '🕌 Prayer Times — Tandlianwala',
-      govtTitle: '🏛️ Government Offices Directory — Tandlianwala'
+      prFajrLbl: 'Fajr',
+      prSunriseLbl: 'Sunrise',
+      prDhuhrLbl: 'Dhuhr',
+      prAsrLbl: 'Asr',
+      prMaghribLbl: 'Maghrib',
+      prIshaLbl: 'Isha',
+      govtTitle: '🏛️ Government Offices Directory — Tandlianwala',
+      bnHome: 'Home',
+      bnVillages: 'Villages',
+      bnBusiness: 'Business',
+      bnUpdates: 'Updates',
+      bnMap: 'Map',
+      bnEmergency: 'Emergency'
     },
     pa: {
       dir: 'rtl',
       lang: 'pa',
+      brandSub: 'تحصیل تاندلیانوالہ، ضلع فیصل آباد',
+      navCity: 'شہر',
+      navVillages: 'پنڈ',
+      navBusiness: 'کاروبار',
+      navEducation: 'پڑھائی',
+      navHealth: 'صحت',
+      navNews: 'خبراں',
+      navColumns: 'مضمون',
+      navSports: 'کھیڈاں',
+      navCulture: 'ثقافت',
+      navMap: 'لائیو نقشہ',
+      btnAccount: 'کھاتہ',
+      btnInstall: 'ایپ انسٹال',
+      tickerLabel: 'نویاں اپڈیٹس',
       heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • ڈاک کوڈ 37150',
       heroTitle: 'تحصیل تاندلیانوالہ دی پوری ڈائریکٹری — پنڈ، کاروبار، پڑھائی، صحت تے خبراں',
       heroDesc: 'Tandlianwala.pk تاندلیانوالہ شہر تے 28 یونین کونسلاں دا اپنا ڈیجیٹل پورٹل اے۔ اپنے چک نمبر، دکاناں، کالجاں، ہسپتالاں، نقشے تے نویاں خبراں نوں پلک جھپکدیاں لبھو۔',
       searchPlaceholder: 'لبھو: غلہ منڈی، ماموں کانجن، چک 543، شوگر مل، ہسپتال...',
       searchBtn: '🔍 لبھو',
+      statsTitle: 'تاندلیانوالہ اک نظر وچ',
+      qlBusiness: '🏪 بزنس ڈائریکٹری',
+      qlVillages: '🌾 پنڈ تے یو سی',
+      qlMap: '🗺️ شہر دا نقشہ',
+      qlSubmit: '➕ کاروبار درج کرو',
       prayerKicker: 'لائیو ویلہ',
       prayerTitle: '🕌 نماز دے اوقات — تاندلیانوالہ',
-      govtTitle: '🏛️ سرکاری دفتراں دی فہرست — تاندلیانوالہ'
+      prFajrLbl: 'فجر',
+      prSunriseLbl: 'سورج چڑھنا',
+      prDhuhrLbl: 'ظہر',
+      prAsrLbl: 'عصر',
+      prMaghribLbl: 'مغرب',
+      prIshaLbl: 'عشاء',
+      govtTitle: '🏛️ سرکاری دفتراں دی فہرست — تاندلیانوالہ',
+      bnHome: 'ہوم',
+      bnVillages: 'پنڈ',
+      bnBusiness: 'کاروبار',
+      bnUpdates: 'اپڈیٹس',
+      bnMap: 'نقشہ',
+      bnEmergency: 'ایمرجنسی'
     }
   };
 
@@ -1645,8 +1738,26 @@
     saveJSON(STORAGE_THEME, mode);
   }
 
+  function renderPortalIndexBar(langCode) {
+    const bar = document.getElementById('portalIndexBar');
+    if (!bar) return;
+    const isEn = langCode === 'en';
+    const items = [
+      { count: '80+', label: isEn ? 'Villages & Chaks' : 'دیہات و چکوک', href: './villages.html' },
+      { count: String(DATA.businesses.length) + '+', label: isEn ? 'Businesses' : 'کاروباری ادارے', href: './business.html' },
+      { count: String(DATA.health.length), label: isEn ? 'Hospitals & Labs' : 'ہسپتال و مراکز', href: './health.html' },
+      { count: String(DATA.education.length) + '+', label: isEn ? 'Colleges & Schools' : 'تعلیمی ادارے', href: './education.html' },
+      { count: String(DATA.news.length + DATA.columns.length), label: isEn ? 'News & Columns' : 'خبریں و کالمز', href: './news.html' },
+      { count: String(DATA.emergency.length), label: isEn ? 'Helplines' : 'ہنگامی نمبرز', href: '#emergency' }
+    ];
+    bar.innerHTML = items
+      .map((it) => `<a href="${it.href}" class="portal-index-item"><strong>${esc(it.count)}</strong><span>${esc(it.label)}</span></a>`)
+      .join('');
+  }
+
   function applyLang(code) {
-    const dict = I18N[code] || I18N.ur;
+    const safeCode = I18N[code] ? code : 'ur';
+    const dict = I18N[safeCode];
     document.documentElement.setAttribute('dir', dict.dir);
     document.documentElement.setAttribute('lang', dict.lang);
 
@@ -1658,14 +1769,21 @@
     setTxt('i18nPrayerTitle', dict.prayerTitle);
     setTxt('i18nGovtTitle', dict.govtTitle);
 
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key]) el.textContent = dict[key];
+    });
+
     const sInput = document.getElementById('globalSearchInput');
     if (sInput) sInput.placeholder = dict.searchPlaceholder;
     const sBtn = document.querySelector('#globalSearchForm .hero-search-btn');
     if (sBtn) sBtn.textContent = dict.searchBtn;
 
+    renderPortalIndexBar(safeCode);
+
     const sel = document.getElementById('langSelect');
-    if (sel) sel.value = I18N[code] ? code : 'ur';
-    saveJSON(STORAGE_LANG, I18N[code] ? code : 'ur');
+    if (sel) sel.value = safeCode;
+    saveJSON(STORAGE_LANG, safeCode);
   }
 
   function initThemeAndLang() {
