@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tandlianwala.pk Maskable Icon">
+  <rect width="512" height="512" fill="#064E3B"/>
+  <circle cx="256" cy="256" r="196" fill="#047857"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#ECFDF5" stroke-opacity="0.3" stroke-width="8"/>
+  <path d="M256 120c48 48 84 96 84 152a84 84 0 0 1-168 0c0-56 36-104 84-152z" fill="#ECFDF5" fill-opacity="0.16" stroke="#ECFDF5" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 158v178" stroke="#ECFDF5" stroke-width="12" stroke-linecap="round"/>
+  <path d="M256 220c-28-8-50-28-56-48 28 0 50 18 56 48z" fill="#ECFDF5"/>
+  <path d="M256 220c28-8 50-28 56-48-28 0-50 18-56 48z" fill="#ECFDF5"/>
+  <path d="M256 276c-32-8-56-28-64-52 32 0 56 20 64 52z" fill="#ECFDF5"/>
+  <path d="M256 276c32-8 56-28 64-52-32 0-56 20-64 52z" fill="#ECFDF5"/>
+  <text x="256" y="400" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="4">TLW.PK</text>
+</svg>
