@@ -1,0 +1,48 @@
+{
+  "name": "Tandlianwala.pk — تحصیل تاندلیانوالہ کا ڈیجیٹل پورٹل",
+  "short_name": "Tandlianwala.pk",
+  "description": "تحصیل تاندلیانوالہ ضلع فیصل آباد کی مکمل اردو ڈائریکٹری — دیہات، یونین کونسلز، کاروبار، تعلیم، صحت، کھیل، ثقافت، نقشہ اور تازہ خبریں۔",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ur-PK",
+  "theme_color": "#047857",
+  "background_color": "#ECFDF5",
+  "categories": ["news", "lifestyle", "business", "education", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "دیہات اور یونین کونسلز",
+      "short_name": "دیہات",
+      "url": "./#villages",
+      "icons": [{ "src": "./assets/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "بزنس ڈائریکٹری",
+      "short_name": "کاروبار",
+      "url": "./#business",
+      "icons": [{ "src": "./assets/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "ہنگامی نمبرز",
+      "short_name": "ایمرجنسی",
+      "url": "./#emergency",
+      "icons": [{ "src": "./assets/icon.svg", "sizes": "any" }]
+    }
+  ]
+}
