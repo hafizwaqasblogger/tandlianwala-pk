@@ -3,18 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>تازہ ترین خبریں تاندلیانوالہ | Tandlianwala.pk</title>
-  <meta name="description" content="تحصیل تاندلیانوالہ، ماموں کانجن، گڑھ فتح شاہ اور گردونواح کے چک نمبرز کی تازہ ترین خبریں اور مقامی اپڈیٹس۔">
+  <title>📰 تاندلیانوالہ نیوز — تازہ ترین خبریں | Tandlianwala.pk</title>
+  <meta name="description" content="تحصیل تاندلیانوالہ، ماموں کانجن، گڑھ فتح شاہ اور چک نمبرز کی تازہ ترین خبریں، زراعت، تعلیم، صحت اور کھیلوں کی اپڈیٹس۔">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tandlianwala.pk/news.html">
-  <meta property="og:locale" content="ur_PK">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="تازہ ترین خبریں تاندلیانوالہ | Tandlianwala.pk">
-  <meta property="og:description" content="تحصیل تاندلیانوالہ، ماموں کانجن، گڑھ فتح شاہ اور گردونواح کے چک نمبرز کی تازہ ترین خبریں اور مقامی اپڈیٹس۔">
   <meta name="theme-color" content="#047857">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
-  <link rel="stylesheet" href="./css/pages.css?v=1">
-  
+  <link rel="stylesheet" href="./css/pages.css?v=2">
 </head>
 <body>
   <header class="pg-header">
@@ -42,32 +37,65 @@
     </div>
     <nav class="pg-subnav" aria-label="موبائل مینیو">
       <a href="index.html">ہوم</a>
-        <a href="city.html">شہر</a>
-        <a href="villages.html">دیہات</a>
-        <a href="business.html">کاروبار</a>
-        <a href="education.html">تعلیم</a>
-        <a href="health.html">صحت</a>
-        <a href="news.html" class="active">خبریں</a>
-        <a href="columns.html">کالمز</a>
-        <a href="sports.html">کھیل</a>
-        <a href="culture.html">ثقافت</a>
-        <a href="map.html">لائیو نقشہ</a>
+      <a href="city.html">شہر</a>
+      <a href="villages.html">دیہات</a>
+      <a href="business.html">کاروبار</a>
+      <a href="news.html" class="active">خبریں</a>
+      <a href="sports.html">کھیل</a>
+      <a href="map.html">نقشہ</a>
     </nav>
   </header>
 
   <section class="pg-hero">
     <div class="container">
-      <div class="pg-breadcrumb"><a href="index.html">ہوم</a> / تازہ ترین خبریں</div>
-      <h1>تازہ ترین خبریں</h1>
-      <p>تاندلیانوالہ کی ہر اہم خبر، زراعت، تعلیم، صحت اور سفری اپڈیٹس</p>
+      <div class="pg-breadcrumb"><a href="index.html">ہوم</a> / خبریں</div>
+      <h1>📰 تاندلیانوالہ نیوز</h1>
+      <p>تحصیل تاندلیانوالہ، ماموں کانجن، گڑھ فتح شاہ اور 28 یونین کونسلز کی تازہ ترین خبریں اور مقامی اپڈیٹس</p>
     </div>
   </section>
 
   <main class="pg-main">
     <div class="container">
-      <div id="pgNewsGrid" class="pg-grid" style="grid-template-columns:1fr;"></div>
+      <!-- Category Filter Chips (matching samundri.pk snp-cats) -->
+      <div class="snp-cats" id="snpCats" role="tablist" aria-label="خبروں کی کیٹیگریز"></div>
+
+      <!-- Featured Lead News Card -->
+      <div id="snpFeaturedWrap"></div>
+
+      <!-- 3-Column Visual News Grid (matching samundri.pk snp-grid) -->
+      <div class="snp-grid" id="snpGrid"></div>
+
+      <!-- Explore More Sections -->
+      <section class="sl-section">
+        <h2>تاندلیانوالہ کے حصے</h2>
+        <div class="smd-sl-grid">
+          <a href="city.html" class="smd-sl-card">🏙️ شہر تاندلیانوالہ</a>
+          <a href="villages.html" class="smd-sl-card">🌾 دیہات و یو سی</a>
+          <a href="business.html" class="smd-sl-card">🏪 بزنس ڈائریکٹری</a>
+          <a href="education.html" class="smd-sl-card">🎓 سکول و کالجز</a>
+          <a href="health.html" class="smd-sl-card">🏥 صحت و ہسپتال</a>
+          <a href="sports.html" class="smd-sl-card">🏏 کھیل و کلبز</a>
+          <a href="culture.html" class="smd-sl-card">🎭 ثقافت و روایات</a>
+          <a href="map.html" class="smd-sl-card">🗺️ لائیو نقشہ</a>
+        </div>
+      </section>
     </div>
   </main>
+
+  <!-- News Reader Modal -->
+  <div id="snpReader" class="snp-reader-modal" role="dialog" aria-modal="true">
+    <div class="snp-reader-bg" id="snpReaderBg"></div>
+    <div class="snp-reader-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
+        <div>
+          <span class="pg-pill" id="snpModalCat"></span>
+          <h2 id="snpModalTitle" style="margin:6px 0 0;color:var(--emerald-deep);"></h2>
+        </div>
+        <button type="button" id="snpReaderClose" class="pg-btn pg-btn--outline" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="snpModalBody"></div>
+    </div>
+  </div>
 
   <footer class="pg-footer">
     <div class="container pg-footer-inner">
@@ -80,7 +108,99 @@
   </footer>
 
   <script src="./js/data.js?v=12" defer></script>
-  
-  <script src="./js/pages.js?v=1" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.TLW_DATA;
+      if (!D) return;
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      // Combine News + Sports + Columns items for a rich newspaper grid
+      const allStories = [
+        ...D.news,
+        {
+          id: 'sp-news-1', category: 'کھیل', dateLabel: '26 دسمبر 2026', icon: '🏐',
+          title: 'شوٹنگ والی بال چیلنج میچ — چک نمبر 543 گ ب تاندلیانوالہ',
+          excerpt: 'نوجوانوں کے درمیان سنسنی خیز فلڈ لائٹ شوٹنگ والی بال مقابلہ، سینکڑوں شائقین کی شرکت۔',
+          content: ['تحصیل تاندلیانوالہ کے دیہی علاقوں میں شوٹنگ والی بال کا کھیل بے حد مقبول ہے۔', 'چک نمبر 543 گ ب میں ہونے والے چیلنج میچ میں مقامی اور ملحقہ چکوک کی ٹیموں نے شاندار کھیل پیش کیا۔']
+        },
+        ...D.columns.map((c, i) => ({
+          id: c.id, category: c.tag, dateLabel: c.readTime, icon: c.icon,
+          title: c.title, excerpt: c.excerpt, content: c.content
+        }))
+      ];
+
+      const cats = ['تمام خبریں', ...new Set(allStories.map((s) => s.category))];
+      let activeCat = 'تمام خبریں';
+
+      const catsEl = document.getElementById('snpCats');
+      const featEl = document.getElementById('snpFeaturedWrap');
+      const gridEl = document.getElementById('snpGrid');
+      const modal = document.getElementById('snpReader');
+
+      function openStory(st) {
+        document.getElementById('snpModalCat').textContent = `${st.icon} ${st.category} • ${st.dateLabel}`;
+        document.getElementById('snpModalTitle').textContent = st.title;
+        document.getElementById('snpModalBody').innerHTML = st.content.map((p) => `<p style="margin:0 0 12px;color:#0F2A22;">${esc(p)}</p>`).join('');
+        modal.classList.add('is-open');
+      }
+      document.getElementById('snpReaderClose').addEventListener('click', () => modal.classList.remove('is-open'));
+      document.getElementById('snpReaderBg').addEventListener('click', () => modal.classList.remove('is-open'));
+
+      function render() {
+        catsEl.innerHTML = cats.map((c) => `<button type="button" class="snp-cat ${c === activeCat ? 'is-active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+        const list = allStories.filter((s) => activeCat === 'تمام خبریں' || s.category === activeCat);
+        const lead = list[0];
+        const rest = list.slice(1);
+
+        if (lead) {
+          featEl.innerHTML = `
+            <article class="snp-featured" data-story="${esc(lead.id)}">
+              <div class="snp-featured-visual">
+                <span class="big-ico">${esc(lead.icon)}</span>
+                <span class="pg-pill">${esc(lead.category)}</span>
+                <span style="font-size:0.88rem;color:#D1FAE5;">${esc(lead.dateLabel)}</span>
+              </div>
+              <div class="snp-featured-body">
+                <span class="snp-meta">⭐ نمایاں خبر • ${esc(lead.dateLabel)}</span>
+                <h2>${esc(lead.title)}</h2>
+                <p>${esc(lead.excerpt)}</p>
+                <div><span class="pg-btn">مکمل خبر پڑھیں ←</span></div>
+              </div>
+            </article>`;
+        } else {
+          featEl.innerHTML = '';
+        }
+
+        gridEl.innerHTML = rest.map((s) => `
+          <article class="snp-card" data-story="${esc(s.id)}">
+            <div class="snp-cardimg">
+              <span class="snp-chip">${esc(s.category)}</span>
+              <span class="ico">${esc(s.icon)}</span>
+            </div>
+            <div class="snp-card-body">
+              <span class="snp-meta">${esc(s.dateLabel)}</span>
+              <h3>${esc(s.title)}</h3>
+              <p class="snp-card-ex">${esc(s.excerpt)}</p>
+            </div>
+          </article>`).join('');
+      }
+
+      catsEl.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cat]');
+        if (!b) return;
+        activeCat = b.dataset.cat;
+        render();
+      });
+
+      document.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-story]');
+        if (!card) return;
+        const st = allStories.find((x) => x.id === card.dataset.story);
+        if (st) openStory(st);
+      });
+
+      render();
+    });
+  </script>
 </body>
 </html>
