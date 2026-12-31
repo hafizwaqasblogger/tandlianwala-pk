@@ -43,8 +43,8 @@
             <ul class="footer-links">
               <li><a href="./news.html">تازہ ترین خبریں</a></li>
               <li><a href="./columns.html">کالمز اور تجزیے</a></li>
-              <li><a href="./index.html#submit">کاروبار شامل کروائیں</a></li>
-              <li><a href="./app.html">TLW موبائل ایپ کھولیں</a></li>
+              <li><a href="tel:03438767216" dir="ltr">📞 03438767216</a></li>
+              <li><a href="mailto:Ijaztwl@gmail.com" dir="ltr">✉️ Ijaztwl@gmail.com</a></li>
             </ul>
           </div>
         </div>
