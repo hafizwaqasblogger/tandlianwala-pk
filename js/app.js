@@ -10,7 +10,7 @@
 
   const STORAGE_BOOKMARKS = 'tlw_bookmarks_v1';
   const STORAGE_CUSTOM_BIZ = 'tlw_custom_businesses_v1';
-  const STORAGE_WEATHER = 'tlw_weather_cache_v1';
+  const STORAGE_WEATHER = 'tlw_weather_cache_v2';
 
   // Auto Date (Pakistan Standard Time) & Live Tandlianwala Weather Engine
   const URDU_DAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
@@ -75,6 +75,8 @@
 
   function getHijriUrdu(date) {
     try {
+      // Align Umm al-Qura with Pakistan (Ruet-e-Hilal) which is typically -1 day
+      const pkAdjusted = new Date(date.getTime() - 86400000);
       const fmt = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', {
         timeZone: 'Asia/Karachi',
         year: 'numeric',
@@ -82,7 +84,7 @@
         day: 'numeric'
       });
       const parts = {};
-      fmt.formatToParts(date).forEach((p) => { parts[p.type] = p.value; });
+      fmt.formatToParts(pkAdjusted).forEach((p) => { parts[p.type] = p.value; });
       const hDay = Number(parts.day);
       const hMonth = Number(parts.month);
       const hYear = Number(parts.year);
@@ -128,6 +130,8 @@
     return { icon: day ? '☀️' : '🌙', text: day ? 'موسم صاف' : 'رات صاف' };
   }
 
+  let latestWeatherData = null;
+
   function applyWeatherUI(data) {
     const iconEl = document.getElementById('weatherIcon');
     const tempEl = document.getElementById('weatherTemp');
@@ -135,19 +139,71 @@
     const btnEl = document.getElementById('metaWeather');
     if (!tempEl || !data) return;
 
+    latestWeatherData = data;
     const info = mapWeatherCodeUrdu(data.code, data.isDay);
     if (iconEl) iconEl.textContent = info.icon;
     tempEl.textContent = `${Math.round(data.temp)}°C`;
     if (descEl) descEl.textContent = info.text;
     if (btnEl) {
-      const hum = data.humidity != null ? ` • نمی: ${data.humidity}%` : '';
+      const hum = data.humidity != null ? ` • نمی: ${Math.round(data.humidity)}%` : '';
       const wind = data.wind != null ? ` • ہوا: ${Math.round(data.wind)} km/h` : '';
-      btnEl.title = `تاندلیانوالہ کا لائیو موسم: ${Math.round(data.temp)}°C ${info.text}${hum}${wind} (ریفریش کے لیے کلک کریں)`;
+      btnEl.title = `تاندلیانوالہ کا لائیو موسم: ${Math.round(data.temp)}°C ${info.text}${hum}${wind} (تفصیل و 7 دن کی پیشگوئی کے لیے کلک کریں)`;
     }
   }
 
-  async function fetchLiveWeather(force) {
-    const CACHE_MAX_MS = 10 * 60 * 1000; // 10 minutes
+  function openWeatherModal() {
+    if (!latestWeatherData) {
+      fetchLiveWeather(true);
+      return;
+    }
+    const d = latestWeatherData;
+    const info = mapWeatherCodeUrdu(d.code, d.isDay);
+    const updatedStr = d.fetchedAt
+      ? new Intl.DateTimeFormat('en-PK', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(d.fetchedAt))
+      : '';
+
+    const forecastHtml = (d.daily || []).map((day) => {
+      const fInfo = mapWeatherCodeUrdu(day.code, 1);
+      const dt = new Date(day.date + 'T12:00:00+05:00');
+      const dayLabel = URDU_DAYS[getKarachiParts(dt).weekdayIdx];
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--mint);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;">
+          <strong style="min-width:72px;color:var(--emerald-deep);">${esc(dayLabel)}</strong>
+          <span>${esc(fInfo.icon)} ${esc(fInfo.text)}</span>
+          <span dir="ltr" style="font-weight:700;color:var(--emerald-deep);">${Math.round(day.max)}° / <span style="color:var(--ink-subtle);">${Math.round(day.min)}°</span></span>
+        </div>`;
+    }).join('');
+
+    document.getElementById('modalBadge').textContent = 'لائیو موسم • Tandlianwala';
+    document.getElementById('modalTitle').textContent = `${info.icon} ${Math.round(d.temp)}°C — ${info.text}`;
+    document.getElementById('modalBody').innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <span class="pill">نمی: ${d.humidity != null ? Math.round(d.humidity) + '%' : '--'}</span>
+        <span class="pill">ہوا: ${d.wind != null ? Math.round(d.wind) + ' km/h' : '--'}</span>
+        ${d.feelsLike != null ? `<span class="pill">محسوس: ${Math.round(d.feelsLike)}°C</span>` : ''}
+        ${updatedStr ? `<span class="pill pill--dark">اپ ڈیٹ: ${esc(updatedStr)}</span>` : ''}
+      </div>
+      ${forecastHtml ? '<h3 style="margin:10px 0 8px;">آنے والے 7 دنوں کا موسم</h3>' + forecastHtml : ''}
+      <p style="font-size:0.8rem;color:var(--ink-subtle);margin:10px 0 0;">موسم کا ڈیٹا Open-Meteo (GFS + Global Best Match ماڈلز) کے اوسط سے خودکار ہر 5 منٹ بعد اپ ڈیٹ ہوتا ہے۔</p>
+    `;
+    document.getElementById('modalActions').innerHTML = `
+      <button type="button" class="btn btn--primary btn--sm" id="btnRefreshWeatherNow">🔄 ابھی ریفریش کریں</button>
+      <a class="btn btn--outline btn--sm" href="https://www.google.com/search?q=tandlianwala+weather" target="_blank" rel="noopener noreferrer">گوگل پر دیکھیں ↗</a>
+    `;
+    document.getElementById('btnRefreshWeatherNow')?.addEventListener('click', () => {
+      fetchLiveWeather(true, true);
+    });
+    openModal('detailModal');
+  }
+
+  function avgValid(arr) {
+    const nums = arr.filter((v) => typeof v === 'number' && !Number.isNaN(v));
+    if (!nums.length) return null;
+    return nums.reduce((a, b) => a + b, 0) / nums.length;
+  }
+
+  async function fetchLiveWeather(force, reopenModal) {
+    const CACHE_MAX_MS = 5 * 60 * 1000; // 5 minutes live refresh
     const cached = loadJSON(STORAGE_WEATHER, null);
     if (cached) applyWeatherUI(cached);
     if (!force && cached && Date.now() - cached.fetchedAt < CACHE_MAX_MS) {
@@ -155,26 +211,59 @@
     }
 
     const [lat, lon] = DATA.meta.coordinates;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m&timezone=Asia%2FKarachi`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&models=best_match,gfs_seamless&timezone=Asia%2FKarachi&forecast_days=7`;
 
     try {
       const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error('weather fetch failed');
       const json = await res.json();
       const cur = json && json.current;
-      if (!cur || typeof cur.temperature_2m !== 'number') throw new Error('invalid weather payload');
+      if (!cur) throw new Error('invalid weather payload');
+
+      // Blend best_match + NOAA GFS (closely matches Google Weather readings)
+      const temp = avgValid([cur.temperature_2m_best_match, cur.temperature_2m_gfs_seamless, cur.temperature_2m]);
+      if (temp == null) throw new Error('no temp');
+
+      const humidity = avgValid([cur.relative_humidity_2m_best_match, cur.relative_humidity_2m_gfs_seamless, cur.relative_humidity_2m]);
+      const wind = avgValid([cur.wind_speed_10m_best_match, cur.wind_speed_10m_gfs_seamless, cur.wind_speed_10m]);
+      const feelsLike = avgValid([cur.apparent_temperature_best_match, cur.apparent_temperature_gfs_seamless, cur.apparent_temperature]);
+      const code = cur.weather_code_best_match ?? cur.weather_code ?? cur.weather_code_gfs_seamless ?? 0;
+      const isDay = cur.is_day_best_match ?? cur.is_day ?? 1;
+
+      const daily = [];
+      if (json.daily && Array.isArray(json.daily.time)) {
+        for (let i = 0; i < Math.min(7, json.daily.time.length); i++) {
+          const maxT = avgValid([
+            json.daily.temperature_2m_max_best_match?.[i],
+            json.daily.temperature_2m_max_gfs_seamless?.[i],
+            json.daily.temperature_2m_max?.[i]
+          ]);
+          const minT = avgValid([
+            json.daily.temperature_2m_min_best_match?.[i],
+            json.daily.temperature_2m_min_gfs_seamless?.[i],
+            json.daily.temperature_2m_min?.[i]
+          ]);
+          const dCode = json.daily.weather_code_best_match?.[i] ?? json.daily.weather_code?.[i] ?? 0;
+          if (maxT != null && minT != null) {
+            daily.push({ date: json.daily.time[i], max: maxT, min: minT, code: dCode });
+          }
+        }
+      }
 
       const weatherData = {
-        temp: cur.temperature_2m,
-        humidity: cur.relative_humidity_2m,
-        isDay: cur.is_day,
-        code: cur.weather_code,
-        wind: cur.wind_speed_10m,
+        temp,
+        humidity,
+        feelsLike,
+        isDay,
+        code,
+        wind,
+        daily,
         fetchedAt: Date.now()
       };
       saveJSON(STORAGE_WEATHER, weatherData);
       applyWeatherUI(weatherData);
-      if (force) showToast('تاندلیانوالہ کا تازہ موسم اپ ڈیٹ ہو گیا!');
+      if (force) showToast('تاندلیانوالہ کا لائیو موسم اپ ڈیٹ ہو گیا!');
+      if (reopenModal) openWeatherModal();
     } catch {
       if (!cached) {
         const descEl = document.getElementById('weatherDesc');
@@ -188,13 +277,11 @@
     // Auto-update day/date at midnight Pakistan time (checked every 60s)
     setInterval(renderAutoDates, 60 * 1000);
 
-    // Live Tandlianwala weather (auto-refreshes every 15 minutes)
+    // Live Tandlianwala weather (auto-refreshes every 5 minutes)
     fetchLiveWeather(false);
-    setInterval(() => fetchLiveWeather(false), 15 * 60 * 1000);
+    setInterval(() => fetchLiveWeather(false), 5 * 60 * 1000);
 
-    document.getElementById('metaWeather')?.addEventListener('click', () => {
-      fetchLiveWeather(true);
-    });
+    document.getElementById('metaWeather')?.addEventListener('click', openWeatherModal);
   }
 
   // State
