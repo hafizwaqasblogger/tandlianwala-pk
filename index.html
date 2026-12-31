@@ -692,22 +692,28 @@
     </div>
   </div>
 
-  <!-- Install App (Android/iOS PWA) Guide Modal -->
-  <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-label="موبائل ایپ انسٹال کریں">
+  <!-- Install App (Android APK Download + Separate TLW App) Modal -->
+  <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-label="TLW ایپ ڈاؤن لوڈ اور انسٹال کریں">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="margin:0;">📲 Tandlianwala.pk ایپ انسٹال کریں</h3>
+        <h3 style="margin:0;">📲 TLW ایپ ڈاؤن لوڈ کریں</h3>
         <button type="button" class="icon-btn" data-close-modal aria-label="بند کریں">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>اینڈرائیڈ (Android / Chrome):</strong> مینیو (⋮) کھولیں اور <strong>"Add to Home screen"</strong> یا <strong>"Install App"</strong> پر کلک کریں۔</p>
-        <p><strong>آئی فون (iOS / Safari):</strong> نیچے موجود <strong>Share (↑)</strong> بٹن پر کلک کریں اور <strong>"Add to Home Screen"</strong> منتخب کریں۔</p>
-        <p style="font-size:0.88rem;color:var(--ink-muted);">مستقبل میں آپ اس ویب سائٹ کو PWABuilder یا Capacitor کے ذریعے Google Play Store اور Apple App Store پر بھی شائع کر سکتے ہیں۔</p>
+        <div style="text-align:center;padding:16px;background:var(--mint);border:1.5px solid var(--mint-border);border-radius:16px;margin-bottom:14px;">
+          <img src="./assets/icon.svg" alt="TLW" width="60" height="60" style="border-radius:14px;margin-bottom:8px;">
+          <h3 style="margin:0 0 4px;">TLW — Android App (APK)</h3>
+          <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-muted);">پہلے APK فائل ڈاؤن لوڈ کریں، پھر اس پر کلک کر کے اپنے فون میں انسٹال کریں۔</p>
+          <a href="https://github.com/hafizwaqasblogger/tandlianwala-pk/releases/latest/download/TLW.apk" class="btn btn--primary" download="TLW.apk" style="width:100%;max-width:300px;">⬇️ Download TLW.apk (Android)</a>
+        </div>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:8px;"><strong>انسٹال کرنے کا طریقہ:</strong> APK ڈاؤن لوڈ ہونے کے بعد فائل پر کلک کریں؛ اگر فون "Install unknown apps" کی اجازت مانگے تو Allow کر کے Install دبائیں۔</p>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0;"><strong>آئی فون (iOS) / براؤزر ایپ:</strong> الگ TLW ایپ لے آؤٹ کھول کر <strong>Share → Add to Home Screen</strong> کریں۔</p>
       </div>
       <div class="modal-actions">
-        <button type="button" id="btnNativeInstall" class="btn btn--primary" style="display:none;">ابھی انسٹال کریں</button>
-        <button type="button" class="btn btn--soft" data-close-modal>سمجھ آ گیا</button>
+        <a href="./app.html" class="btn btn--outline btn--sm">🚀 الگ TLW ایپ کھولیں</a>
+        <button type="button" id="btnNativeInstall" class="btn btn--soft btn--sm" style="display:none;">ایپ انسٹال کریں</button>
+        <button type="button" class="btn btn--soft btn--sm" data-close-modal>بند کریں</button>
       </div>
     </div>
   </div>
