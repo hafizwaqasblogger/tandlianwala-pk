@@ -1587,10 +1587,137 @@
     });
   }
 
+  // =========================================================================
+  // Theme (Light/Dark), Multi-Language (Urdu/English/Punjabi) & Prayer Times
+  // =========================================================================
+  const STORAGE_THEME = 'tlw_theme_v1';
+  const STORAGE_LANG = 'tlw_lang_v1';
+
+  const I18N = {
+    ur: {
+      dir: 'rtl',
+      lang: 'ur',
+      heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • پوسٹل کوڈ 37150',
+      heroTitle: 'تحصیل تاندلیانوالہ کی مکمل ڈائریکٹری — دیہات، کاروبار، تعلیم، صحت اور خبریں',
+      heroDesc: 'Tandlianwala.pk تاندلیانوالہ شہر اور 28 یونین کونسلز کا مستند اردو ڈیجیٹل پورٹل ہے۔ اپنے چک نمبر، مقامی دکانوں، گورنمنٹ کالجز، ہسپتالوں، نقشہ اور تازہ خبروں کو سیکنڈوں میں تلاش کریں۔',
+      searchPlaceholder: 'مثال: غلہ منڈی، ماموں کانجن، چک 543، شوگر مل، THQ ہسپتال...',
+      searchBtn: '🔍 تلاش کریں',
+      prayerKicker: 'لائیو اوقات',
+      prayerTitle: '🕌 نماز کے اوقات — تاندلیانوالہ',
+      govtTitle: '🏛️ سرکاری دفاتر ڈائریکٹری — تاندلیانوالہ'
+    },
+    en: {
+      dir: 'ltr',
+      lang: 'en',
+      heroBadge: '📍 District Faisalabad, Punjab, Pakistan • Postal Code 37150',
+      heroTitle: 'Complete Digital Portal of Tehsil Tandlianwala — Villages, Business, Education & News',
+      heroDesc: 'Tandlianwala.pk is the official community directory for Tandlianwala City and 28 Union Councils. Find Chak numbers, local businesses, colleges, THQ Hospital, live map, and updates in seconds.',
+      searchPlaceholder: 'Search Ghalla Mandi, Mamu Kanjan, Chak 543, Sugar Mill, THQ Hospital...',
+      searchBtn: '🔍 Search',
+      prayerKicker: 'Live Timings',
+      prayerTitle: '🕌 Prayer Times — Tandlianwala',
+      govtTitle: '🏛️ Government Offices Directory — Tandlianwala'
+    },
+    pa: {
+      dir: 'rtl',
+      lang: 'pa',
+      heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • ڈاک کوڈ 37150',
+      heroTitle: 'تحصیل تاندلیانوالہ دی پوری ڈائریکٹری — پنڈ، کاروبار، پڑھائی، صحت تے خبراں',
+      heroDesc: 'Tandlianwala.pk تاندلیانوالہ شہر تے 28 یونین کونسلاں دا اپنا ڈیجیٹل پورٹل اے۔ اپنے چک نمبر، دکاناں، کالجاں، ہسپتالاں، نقشے تے نویاں خبراں نوں پلک جھپکدیاں لبھو۔',
+      searchPlaceholder: 'لبھو: غلہ منڈی، ماموں کانجن، چک 543، شوگر مل، ہسپتال...',
+      searchBtn: '🔍 لبھو',
+      prayerKicker: 'لائیو ویلہ',
+      prayerTitle: '🕌 نماز دے اوقات — تاندلیانوالہ',
+      govtTitle: '🏛️ سرکاری دفتراں دی فہرست — تاندلیانوالہ'
+    }
+  };
+
+  function applyTheme(theme) {
+    const mode = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    const btn = document.getElementById('btnThemeToggle');
+    if (btn) btn.textContent = mode === 'dark' ? '☀️' : '🌙';
+    saveJSON(STORAGE_THEME, mode);
+  }
+
+  function applyLang(code) {
+    const dict = I18N[code] || I18N.ur;
+    document.documentElement.setAttribute('dir', dict.dir);
+    document.documentElement.setAttribute('lang', dict.lang);
+
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setTxt('i18nHeroBadge', dict.heroBadge);
+    setTxt('i18nHeroTitle', dict.heroTitle);
+    setTxt('i18nHeroDesc', dict.heroDesc);
+    setTxt('i18nPrayerKicker', dict.prayerKicker);
+    setTxt('i18nPrayerTitle', dict.prayerTitle);
+    setTxt('i18nGovtTitle', dict.govtTitle);
+
+    const sInput = document.getElementById('globalSearchInput');
+    if (sInput) sInput.placeholder = dict.searchPlaceholder;
+    const sBtn = document.querySelector('#globalSearchForm .hero-search-btn');
+    if (sBtn) sBtn.textContent = dict.searchBtn;
+
+    const sel = document.getElementById('langSelect');
+    if (sel) sel.value = I18N[code] ? code : 'ur';
+    saveJSON(STORAGE_LANG, I18N[code] ? code : 'ur');
+  }
+
+  function initThemeAndLang() {
+    const savedTheme = loadJSON(STORAGE_THEME, 'light');
+    applyTheme(savedTheme);
+    document.getElementById('btnThemeToggle')?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(cur);
+    });
+
+    const savedLang = loadJSON(STORAGE_LANG, 'ur');
+    applyLang(savedLang);
+    document.getElementById('langSelect')?.addEventListener('change', (e) => {
+      applyLang(e.target.value);
+    });
+  }
+
+  function format12h(hhmm) {
+    if (!hhmm || !hhmm.includes(':')) return '--:--';
+    const clean = hhmm.split(' ')[0];
+    let [h, m] = clean.split(':').map(Number);
+    const suf = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${String(m).padStart(2, '0')} ${suf}`;
+  }
+
+  async function loadPrayerTimes() {
+    const [lat, lon] = DATA.meta.coordinates;
+    try {
+      const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=1&school=1`);
+      if (!res.ok) return;
+      const json = await res.json();
+      const t = json?.data?.timings;
+      if (!t) return;
+      const map = {
+        prFajr: t.Fajr, prSunrise: t.Sunrise, prDhuhr: t.Dhuhr,
+        prAsr: t.Asr, prMaghrib: t.Maghrib, prIsha: t.Isha
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = format12h(val);
+      });
+      const lbl = document.getElementById('prayerDateLabel');
+      if (lbl && json.data?.date?.readable) {
+        lbl.textContent = `حنفی اوقات • ${json.data.date.readable}`;
+      }
+    } catch {
+      // Offline fallback silently skipped
+    }
+  }
+
   // Boot
   function init() {
     document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
+    initThemeAndLang();
     initTopMetaBar();
+    loadPrayerTimes();
     initProfileFeature();
     renderTicker();
     renderStats();
