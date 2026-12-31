@@ -182,7 +182,21 @@
   renderVillagesPage();
   renderBusinessPage();
   renderSimpleGrid('pgEduGrid', DATA.education, (e) => `<article class="pg-card"><div style="display:flex;justify-content:space-between;"><span class="pg-pill">${esc(e.level)}</span><span class="pg-pill pg-pill--dark">${esc(e.sector)}</span></div><h3>${esc(e.name)}</h3><p>${esc(e.desc)}</p><div style="color:#047857;font-size:0.85rem;">📍 ${esc(e.area)}</div></article>`);
-  renderSimpleGrid('pgHealthGrid', DATA.health, (h) => `<article class="pg-card"><div style="display:flex;justify-content:space-between;"><span class="pg-pill">${esc(h.type)}</span><span style="color:#047857;font-size:0.84rem;font-weight:700;">${esc(h.hours)}</span></div><h3>${esc(h.name)}</h3><p>${esc(h.desc)}</p><div style="color:#064E3B;font-size:0.85rem;">📍 ${esc(h.area)} • 📞 ${esc(h.phone)}</div></article>`);
+  renderSimpleGrid('pgHealthGrid', DATA.health, (h) => `
+    <article class="pg-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="pg-pill">${esc(h.type)}</span>
+        <span style="color:#047857;font-size:0.84rem;font-weight:700;">🕒 ${esc(h.hours)}</span>
+      </div>
+      <h3>${esc(h.name)}</h3>
+      <p>${esc(h.desc)}</p>
+      ${h.specialists ? `<div style="font-size:0.88rem;color:#064E3B;background:#ECFDF5;padding:7px 10px;border-radius:10px;border:1px solid #A7F3D0;"><strong>شعبے / سپیشلسٹ:</strong> ${esc(h.specialists)}</div>` : ''}
+      <div style="color:#064E3B;font-size:0.86rem;">📍 <strong>پتہ:</strong> ${esc(h.area)}<br>📞 <strong>رابطہ:</strong> <span dir="ltr">${esc(h.phone)}</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
+        ${h.mapUrl ? `<a href="${esc(h.mapUrl)}" target="_blank" rel="noopener noreferrer" class="pg-btn" style="padding:5px 12px;font-size:0.85rem;">📍 لائیو لوکیشن ↗</a>` : ''}
+        ${/^[0-9-]+$/.test(h.phone) ? `<a href="tel:${esc(h.phone.replace(/-/g, ''))}" class="pg-btn pg-btn--outline" style="padding:5px 12px;font-size:0.85rem;">📞 کال کریں</a>` : ''}
+      </div>
+    </article>`);
   renderSimpleGrid('pgNewsGrid', DATA.news, (n) => `<article class="pg-card"><div style="display:flex;justify-content:space-between;"><span class="pg-pill">${esc(n.icon)} ${esc(n.category)}</span><span style="font-size:0.82rem;color:#3A5A50;">${esc(n.dateLabel)}</span></div><h2>${esc(n.title)}</h2>${n.content.map((p) => `<p>${esc(p)}</p>`).join('')}</article>`);
   renderSimpleGrid('pgColsGrid', DATA.columns, (c) => `<article class="pg-card"><div style="display:flex;justify-content:space-between;"><span class="pg-pill">${esc(c.icon)} ${esc(c.tag)}</span><span style="font-size:0.82rem;color:#3A5A50;">${esc(c.readTime)}</span></div><h2>${esc(c.title)}</h2><div style="font-size:0.84rem;color:#047857;">از: ${esc(c.author)}</div>${c.content.map((p) => `<p>${esc(p)}</p>`).join('')}</article>`);
   renderSimpleGrid('pgSportsGrid', DATA.sports, (s) => `<article class="pg-card"><div style="font-size:2rem;">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><div style="color:#047857;font-size:0.85rem;">📍 ${esc(s.area)}</div></article>`);
