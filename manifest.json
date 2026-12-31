@@ -2,7 +2,7 @@
   "name": "TLW",
   "short_name": "TLW",
   "description": "TLW — تحصیل تاندلیانوالہ ضلع فیصل آباد کی مکمل اردو ڈائریکٹری اور ڈیجیٹل ایپ۔",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
