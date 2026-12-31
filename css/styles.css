@@ -3596,12 +3596,19 @@ html[data-theme="dark"] .qdir-list a {
 }
 
 .qdir-dropdown {
-  background: #064E3B;
-  border-top: 1px solid rgba(236, 253, 245, 0.18);
-  border-bottom: 3px solid #E0181B;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  background: rgba(6, 78, 59, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(236, 253, 245, 0.22);
+  border-bottom: 2px solid #E0181B;
   padding: 14px 0 18px;
-  box-shadow: 0 18px 40px rgba(2, 44, 34, 0.45);
-  max-height: 75vh;
+  box-shadow: 0 18px 40px rgba(2, 44, 34, 0.35);
+  max-height: 78vh;
   overflow-y: auto;
   animation: qdirSlideDown 0.18s ease;
 }
@@ -3621,13 +3628,14 @@ html[data-theme="dark"] .qdir-list a {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
-  color: #ECFDF5;
+  color: #FFFFFF;
   font-size: 0.96rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .qdir-dropdown-head .icon-btn {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(236, 253, 245, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(236, 253, 245, 0.38);
   color: #FFFFFF;
 }
 
@@ -3641,18 +3649,22 @@ html[data-theme="dark"] .qdir-list a {
 }
 
 .qdir-dropdown .qdir-col {
-  background: rgba(4, 56, 42, 0.85);
-  border-color: rgba(167, 243, 208, 0.25);
-  border-top: 3px solid #047857;
+  background: rgba(4, 56, 42, 0.30);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(236, 253, 245, 0.28);
+  border-top: 3px solid rgba(4, 120, 87, 0.85);
 }
 
 .qdir-dropdown .qdir-head {
   color: #FFFFFF;
-  border-bottom-color: rgba(236, 253, 245, 0.16);
+  border-bottom-color: rgba(236, 253, 245, 0.22);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .qdir-dropdown .qdir-list a {
-  color: #ECFDF5;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* Keep homepage focused & minimalist: full datasets live on dedicated pages */
