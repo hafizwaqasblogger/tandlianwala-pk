@@ -1204,6 +1204,35 @@
     closeBtn?.addEventListener('click', close);
     backdrop?.addEventListener('click', close);
     drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+    // Top-bar 3-Column Quick Directory Mega Menu
+    const qBtn = document.getElementById('btnQuickDir');
+    const qIcon = document.getElementById('quickDirIcon');
+    const qPanel = document.getElementById('quickDirPanel');
+    const qClose = document.getElementById('btnQuickDirClose');
+
+    const setQuickDirOpen = (isOpen) => {
+      if (!qPanel || !qBtn) return;
+      qPanel.hidden = !isOpen;
+      qBtn.setAttribute('aria-expanded', String(isOpen));
+      qBtn.classList.toggle('is-active', isOpen);
+      if (qIcon) qIcon.textContent = isOpen ? '✕' : '☰';
+    };
+
+    qBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setQuickDirOpen(qPanel.hidden);
+    });
+    qClose?.addEventListener('click', () => setQuickDirOpen(false));
+    qPanel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setQuickDirOpen(false)));
+    document.addEventListener('click', (e) => {
+      if (qPanel && !qPanel.hidden && !qPanel.contains(e.target) && !qBtn?.contains(e.target)) {
+        setQuickDirOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && qPanel && !qPanel.hidden) setQuickDirOpen(false);
+    });
   }
 
   // PWA Service Worker & Install Flow
@@ -1614,6 +1643,8 @@
       navCulture: 'ثقافت',
       navMap: 'لائیو نقشہ',
       btnAccount: 'اکاؤنٹ',
+      btnMenu: 'مینیو',
+      qdPanelTitle: 'تحصیل تاندلیانوالہ — تمام زمرہ جات اور روابط',
       btnInstall: 'ایپ انسٹال',
       tickerLabel: 'تازہ اپڈیٹس',
       heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • پوسٹل کوڈ 37150',
@@ -1657,6 +1688,8 @@
       navCulture: 'Culture',
       navMap: 'Live Map',
       btnAccount: 'Account',
+      btnMenu: 'Menu',
+      qdPanelTitle: 'Tehsil Tandlianwala — All Categories & Quick Links',
       btnInstall: 'Install App',
       tickerLabel: 'Updates',
       heroBadge: '📍 District Faisalabad, Punjab, Pakistan • Postal Code 37150',
@@ -1700,6 +1733,8 @@
       navCulture: 'ثقافت',
       navMap: 'لائیو نقشہ',
       btnAccount: 'کھاتہ',
+      btnMenu: 'مینیو',
+      qdPanelTitle: 'تحصیل تاندلیانوالہ — سارے زمرے تے لنک',
       btnInstall: 'ایپ انسٹال',
       tickerLabel: 'نویاں اپڈیٹس',
       heroBadge: '📍 ضلع فیصل آباد، پنجاب، پاکستان • ڈاک کوڈ 37150',
