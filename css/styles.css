@@ -3597,7 +3597,8 @@ html[data-theme="dark"] .qdir-list a {
 #columns,
 #sports,
 #culture,
-#map {
+#map,
+#emergency {
   display: none;
 }
 
