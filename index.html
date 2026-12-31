@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org https://api.open-meteo.com; base-uri 'self'; form-action 'self' https://wa.me mailto:;">
 
   <!-- Primary SEO -->
-  <title>تاندلیانوالہ — دیہات، یونین کونسلز اور کاروبار | Tandlianwala.pk</title>
+  <title>TLW — Tandlianwala.pk | تاندلیانوالہ ڈائریکٹری، دیہات اور کاروبار</title>
   <meta name="description" content="تحصیل تاندلیانوالہ (ضلع فیصل آباد، پنجاب) کی مکمل اردو معلومات — 28 یونین کونسلز، دیہات و چک نمبرز، بزنس ڈائریکٹری، تعلیمی ادارے، ٹی ایچ کیو ہسپتال، نقشہ، کھیل، ثقافت اور تازہ خبریں۔ تاندلیانوالہ ڈاٹ پی کے۔">
   <meta name="keywords" content="تاندلیانوالہ, Tandlianwala, Tandlianwala.pk, تحصیل تاندلیانوالہ, فیصل آباد, یونین کونسلز تاندلیانوالہ, غلہ منڈی, تاندلیانوالہ شوگر ملز, پوسٹل کوڈ 37150, ماموں کانجن, گڑھ فتح شاہ, بزنس ڈائریکٹری تاندلیانوالہ">
   <meta name="author" content="Tandlianwala.pk">
@@ -31,9 +31,10 @@
 
   <!-- PWA & Mobile App -->
   <meta name="theme-color" content="#047857">
+  <meta name="application-name" content="TLW">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Tandlianwala.pk">
+  <meta name="apple-mobile-web-app-title" content="TLW">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
   <link rel="apple-touch-icon" href="./assets/icon.svg">
@@ -50,7 +51,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="./css/styles.css?v=11">
+  <link rel="stylesheet" href="./css/styles.css?v=12">
 
   <!-- Rich Structured Data (JSON-LD) for Google SEO -->
   <script type="application/ld+json">
@@ -190,6 +191,10 @@
         </nav>
 
         <div class="header-actions">
+          <button type="button" id="btnProfile" class="btn-header btn-profile" aria-label="پروفائل / اکاؤنٹ" title="پروفائل / اکاؤنٹ">
+            <span id="headerProfileAvatar" class="header-profile-icon">👤</span>
+            <span id="headerProfileLabel" class="hide-xs">اکاؤنٹ</span>
+          </button>
           <button type="button" id="btnSaved" class="btn-header" aria-label="محفوظ شدہ فہرست">
             <span>🔖</span>
             <span id="savedCount" class="badge-count">0</span>
@@ -244,6 +249,7 @@
         <a href="#map">🗺️ تاندلیانوالہ کا نقشہ</a>
         <a href="#emergency">🚨 ہنگامی نمبرز</a>
         <a href="#submit">➕ اپنا کاروبار شامل کروائیں</a>
+        <a href="#profile" id="drawerProfileLink">👤 پروفائل / اکاؤنٹ</a>
       </nav>
     </div>
   </div>
@@ -724,11 +730,117 @@
     </div>
   </div>
 
+  <!-- Account / Profile Modal (Sign Up + OTP Verification 60s Countdown + Profile View) -->
+  <div id="profileModal" class="modal" role="dialog" aria-modal="true" aria-label="TLW اکاؤنٹ اور پروفائل">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box profile-modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="pill" style="margin-bottom:4px;">TLW Account</span>
+          <h3 id="profileModalTitle" style="margin:0;">اکاؤنٹ بنائیں / پروفائل</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="بند کریں">✕</button>
+      </div>
+
+      <!-- STEP 1: Sign Up Form -->
+      <form id="profileSignupForm" class="profile-step" novalidate>
+        <div class="shop-upload-row">
+          <div class="shop-preview-wrap" id="shopPreviewWrap">
+            <img id="shopImgPreview" alt="Shop preview" style="display:none;">
+            <span id="shopImgPlaceholder">🏪</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <label for="pfShopImage" class="btn btn--soft btn--sm" style="cursor:pointer;">📷 دکان کی تصویر اپ لوڈ کریں</label>
+            <input type="file" id="pfShopImage" accept="image/*" class="sr-only">
+            <div style="font-size:0.78rem;color:var(--ink-subtle);margin-top:4px;">Shop Image (JPG / PNG / WebP)</div>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="pfFullName">پورا اصل نام (Original Full Name) *</label>
+            <input type="text" id="pfFullName" class="form-control" required maxlength="80" placeholder="مثلاً: محمد احمد">
+          </div>
+          <div class="form-group">
+            <label for="pfShopName">دکان کا نام (Shop Name) *</label>
+            <input type="text" id="pfShopName" class="form-control" required maxlength="80" placeholder="مثلاً: مدینہ جنرل سٹور">
+          </div>
+          <div class="form-group">
+            <label for="pfGmail">جی میل (Gmail) *</label>
+            <input type="email" id="pfGmail" class="form-control" required dir="ltr" style="text-align:right;" placeholder="example@gmail.com">
+          </div>
+          <div class="form-group">
+            <label for="pfPhone">موبائل نمبر (Phone Number) *</label>
+            <input type="tel" id="pfPhone" class="form-control" required maxlength="15" dir="ltr" style="text-align:right;" placeholder="0300-1234567">
+          </div>
+          <div class="form-group form-group--full">
+            <label for="pfAddress">دکان کا مکمل پتہ (Shop Address) *</label>
+            <input type="text" id="pfAddress" class="form-control" required maxlength="160" placeholder="بازار / روڈ، تاندلیانوالہ">
+          </div>
+        </div>
+
+        <div class="verify-method-box">
+          <strong style="display:block;color:var(--emerald-deep);margin-bottom:8px;">اکاؤنٹ کس طرح تصدیق (Verify) کرنا چاہتے ہیں؟</strong>
+          <div class="verify-options">
+            <label class="verify-option">
+              <input type="radio" name="verifyVia" value="phone" checked>
+              <span>📱 موبائل نمبر (SMS OTP)</span>
+            </label>
+            <label class="verify-option">
+              <input type="radio" name="verifyVia" value="gmail">
+              <span>📧 جی میل (Email OTP)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="signupError" class="profile-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn--primary" style="flex:1;">OTP حاصل کریں اور تصدیق کریں ←</button>
+        </div>
+      </form>
+
+      <!-- STEP 2: OTP Verification with 60-Second Live Countdown -->
+      <div id="profileOtpStep" class="profile-step" style="display:none;">
+        <div class="otp-info-card">
+          <p id="otpSentToText" style="margin:0 0 8px;font-weight:700;color:var(--emerald-deep);"></p>
+          <div class="otp-timer-banner" id="otpTimerBanner" dir="ltr">
+            <span>Please Wait 1 Minutes</span>
+            <span class="otp-countdown-badge" id="otpCountdown">60</span>
+          </div>
+          <div id="otpDemoNotice" class="otp-demo-notice"></div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label for="pfOtpInput">6 ہندسوں کا OTP کوڈ درج کریں</label>
+          <input type="text" id="pfOtpInput" class="form-control otp-input" maxlength="6" inputmode="numeric" dir="ltr" placeholder="------">
+        </div>
+
+        <div id="otpError" class="profile-error" role="alert"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btnVerifyOtp" class="btn btn--primary" style="flex:1;">✅ Verify OTP</button>
+          <button type="button" id="btnResendOtp" class="btn btn--soft" disabled>دوبارہ OTP بھیجیں</button>
+          <button type="button" id="btnBackToSignup" class="btn btn--outline btn--sm">واپس</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Verified Profile Dashboard -->
+      <div id="profileViewStep" class="profile-step" style="display:none;">
+        <div id="profileViewContent"></div>
+        <div class="modal-actions">
+          <button type="button" id="btnAddMyShopToDir" class="btn btn--primary btn--sm">🏪 ڈائریکٹری میں شامل کریں</button>
+          <button type="button" id="btnEditProfile" class="btn btn--soft btn--sm">✏️ ترمیم کریں</button>
+          <button type="button" id="btnLogoutProfile" class="btn btn--outline btn--sm">🚪 لاگ آؤٹ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="./js/data.js?v=11" defer></script>
-  <script src="./js/app.js?v=11" defer></script>
+  <script src="./js/data.js?v=12" defer></script>
+  <script src="./js/app.js?v=12" defer></script>
 </body>
 </html>
