@@ -1,13 +1,14 @@
-const CACHE_NAME = 'tandlianwala-pk-v7';
+const CACHE_NAME = 'tandlianwala-pk-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/styles.css?v=7',
-  './js/data.js?v=7',
-  './js/app.js?v=7',
+  './css/styles.css?v=8',
+  './js/data.js?v=8',
+  './js/app.js?v=8',
   './manifest.json',
   './assets/icon.svg',
-  './assets/icon-maskable.svg'
+  './assets/icon-maskable.svg',
+  './assets/ijaz-ahmad-wattoo.jpg'
 ];
 
 self.addEventListener('install', (event) => {
