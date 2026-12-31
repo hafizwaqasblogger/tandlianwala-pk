@@ -419,6 +419,102 @@ html[data-theme="dark"] .pg-card h2, html[data-theme="dark"] .pg-card h3, html[d
 html[data-theme="dark"] .pg-card p, html[data-theme="dark"] .smd-sport-copy p { color: #B9D8CC; }
 
 /* ==========================================================================
+   Exact Homepage 4-Column Footer Styles (Shared on ALL Sub-Pages)
+   ========================================================================== */
+.site-footer {
+  background: #064E3B;
+  color: #ECFDF5;
+  padding: 44px 0 24px;
+  border-top: 4px solid #E0181B;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 26px;
+  margin-bottom: 28px;
+}
+@media (min-width: 600px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+.site-footer h3 {
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.footer-links a {
+  color: #D1FAE5;
+  font-size: 0.9rem;
+  transition: color 0.16s ease, padding 0.16s ease;
+}
+.footer-links a:hover {
+  color: #FFFFFF;
+  padding-right: 4px;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(236, 253, 245, 0.16);
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #D1FAE5;
+}
+.designer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 243, 208, 0.34);
+  color: #ECFDF5;
+  font-size: 0.86rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+.designer-link {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(167, 243, 208, 0.55);
+  text-underline-offset: 3px;
+}
+.designer-avatar-btn {
+  position: relative;
+  display: inline-flex;
+  padding: 2.5px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.designer-avatar-btn::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, #FFFFFF 0deg 80deg, #047857 80deg 170deg, #E0181B 170deg 260deg, #064E3B 260deg 360deg);
+  animation: sfRotate 2.8s linear infinite;
+}
+@keyframes sfRotate { to { transform: rotate(360deg); } }
+.designer-avatar {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+/* ==========================================================================
    News Page Layout (Mirroring samundri.pk/samundri-news/)
    ========================================================================== */
 .snp-cats {
