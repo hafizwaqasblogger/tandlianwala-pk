@@ -1276,10 +1276,322 @@
     });
   }
 
+  // =========================================================================
+  // TLW Account / Profile Sign-Up + OTP Verification (60s Live Countdown)
+  // =========================================================================
+  const STORAGE_USER_PROFILE = 'tlw_user_profile_v1';
+  let userProfile = loadJSON(STORAGE_USER_PROFILE, null);
+  let pendingSignup = null;
+  let pendingOtpCode = '';
+  let uploadedShopImage = '';
+  let otpInterval = null;
+  let otpSecondsLeft = 0;
+
+  function stopOtpTimer() {
+    if (otpInterval) {
+      clearInterval(otpInterval);
+      otpInterval = null;
+    }
+  }
+
+  function startOtpCountdown(seconds) {
+    stopOtpTimer();
+    otpSecondsLeft = seconds;
+    const banner = document.getElementById('otpTimerBanner');
+    const resendBtn = document.getElementById('btnResendOtp');
+
+    const renderTick = () => {
+      if (!banner) return;
+      if (otpSecondsLeft > 0) {
+        banner.innerHTML = `<span>Please Wait 1 Minutes</span><span class="otp-countdown-badge" id="otpCountdown">${otpSecondsLeft}</span>`;
+        if (resendBtn) resendBtn.disabled = true;
+      } else {
+        banner.innerHTML = `<span>اب آپ دوبارہ OTP بھیج سکتے ہیں</span>`;
+        if (resendBtn) resendBtn.disabled = false;
+        stopOtpTimer();
+      }
+    };
+
+    renderTick();
+    otpInterval = setInterval(() => {
+      otpSecondsLeft -= 1;
+      renderTick();
+    }, 1000);
+  }
+
+  function updateHeaderProfileUI() {
+    const avatarEl = document.getElementById('headerProfileAvatar');
+    const labelEl = document.getElementById('headerProfileLabel');
+    if (!avatarEl || !labelEl) return;
+
+    if (userProfile) {
+      if (userProfile.shopImage) {
+        avatarEl.innerHTML = `<img src="${esc(userProfile.shopImage)}" alt="${esc(userProfile.shopName)}">`;
+      } else {
+        avatarEl.textContent = '✅';
+      }
+      labelEl.textContent = userProfile.fullName.split(/\s+/)[0] || 'پروفائل';
+    } else {
+      avatarEl.textContent = '👤';
+      labelEl.textContent = 'اکاؤنٹ';
+    }
+  }
+
+  function showProfileStep(step) {
+    const s1 = document.getElementById('profileSignupForm');
+    const s2 = document.getElementById('profileOtpStep');
+    const s3 = document.getElementById('profileViewStep');
+    const title = document.getElementById('profileModalTitle');
+    if (!s1 || !s2 || !s3) return;
+
+    s1.style.display = step === 'signup' ? 'block' : 'none';
+    s2.style.display = step === 'otp' ? 'block' : 'none';
+    s3.style.display = step === 'view' ? 'block' : 'none';
+
+    if (title) {
+      if (step === 'signup') title.textContent = 'TLW اکاؤنٹ بنائیں';
+      else if (step === 'otp') title.textContent = 'OTP تصدیق';
+      else title.textContent = 'میری TLW پروفائل';
+    }
+  }
+
+  function renderProfileDashboard() {
+    const content = document.getElementById('profileViewContent');
+    if (!content || !userProfile) return;
+    const viaLabel = userProfile.verifyVia === 'gmail' ? 'جی میل (OTP Verified)' : 'موبائل نمبر (OTP Verified)';
+    content.innerHTML = `
+      <div class="profile-card-view">
+        <div class="profile-shop-hero">
+          ${userProfile.shopImage ? `<img src="${esc(userProfile.shopImage)}" alt="${esc(userProfile.shopName)}">` : '<span>🏪</span>'}
+        </div>
+        <h3 style="margin:0;">${esc(userProfile.shopName)}</h3>
+        <span class="pill" style="margin-top:4px;">✅ تصدیق شدہ — ${esc(viaLabel)}</span>
+        <div class="profile-detail-list">
+          <div class="profile-detail-row"><strong>اصل نام</strong><span>${esc(userProfile.fullName)}</span></div>
+          <div class="profile-detail-row"><strong>دکان کا نام</strong><span>${esc(userProfile.shopName)}</span></div>
+          <div class="profile-detail-row"><strong>جی میل</strong><span dir="ltr">${esc(userProfile.gmail)}</span></div>
+          <div class="profile-detail-row"><strong>فون نمبر</strong><span dir="ltr">${esc(userProfile.phone)}</span></div>
+          <div class="profile-detail-row"><strong>پتہ</strong><span>${esc(userProfile.address)}</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function showErr(elId, msg) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!msg) {
+      el.textContent = '';
+      el.classList.remove('is-show');
+    } else {
+      el.textContent = msg;
+      el.classList.add('is-show');
+    }
+  }
+
+  function generateAndShowOtp(data) {
+    pendingOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+    const dest = data.verifyVia === 'gmail' ? data.gmail : data.phone;
+    const sentEl = document.getElementById('otpSentToText');
+    const demoEl = document.getElementById('otpDemoNotice');
+    if (sentEl) {
+      sentEl.textContent = data.verifyVia === 'gmail'
+        ? `آپ کی جی میل (${dest}) پر 6 ہندسوں کا OTP بھیجا گیا ہے:`
+        : `آپ کے موبائل نمبر (${dest}) پر 6 ہندسوں کا OTP بھیجا گیا ہے:`;
+    }
+    if (demoEl) {
+      demoEl.innerHTML = `ڈیمو تصدیقی کوڈ (فوری ٹیسٹنگ): <strong dir="ltr" style="font-family:'Segoe UI',sans-serif;font-size:1.05rem;letter-spacing:2px;">${esc(pendingOtpCode)}</strong>`;
+    }
+    const otpInput = document.getElementById('pfOtpInput');
+    if (otpInput) otpInput.value = '';
+    showErr('otpError', '');
+    showProfileStep('otp');
+    startOtpCountdown(60);
+  }
+
+  function openProfileModal() {
+    if (userProfile) {
+      renderProfileDashboard();
+      showProfileStep('view');
+    } else {
+      showErr('signupError', '');
+      showProfileStep('signup');
+    }
+    openModal('profileModal');
+  }
+
+  function initProfileFeature() {
+    updateHeaderProfileUI();
+
+    document.getElementById('btnProfile')?.addEventListener('click', openProfileModal);
+    document.getElementById('drawerProfileLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('mobileDrawer')?.classList.remove('is-open');
+      openProfileModal();
+    });
+
+    // Shop image upload preview (resized nicely so it fits localStorage)
+    document.getElementById('pfShopImage')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 4 * 1024 * 1024) {
+        showErr('signupError', 'براہِ کرم 4MB سے چھوٹی تصویر منتخب کریں۔');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 320;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          uploadedShopImage = canvas.toDataURL('image/jpeg', 0.78);
+          const preview = document.getElementById('shopImgPreview');
+          const placeholder = document.getElementById('shopImgPlaceholder');
+          if (preview) {
+            preview.src = uploadedShopImage;
+            preview.style.display = 'block';
+          }
+          if (placeholder) placeholder.style.display = 'none';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Step 1: Submit Sign-Up Form -> Send OTP + Start 60s countdown
+    document.getElementById('profileSignupForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('pfFullName').value.trim();
+      const shopName = document.getElementById('pfShopName').value.trim();
+      const gmail = document.getElementById('pfGmail').value.trim();
+      const phone = document.getElementById('pfPhone').value.trim();
+      const address = document.getElementById('pfAddress').value.trim();
+      const verifyVia = document.querySelector('input[name="verifyVia"]:checked')?.value || 'phone';
+
+      if (!fullName || !shopName || !gmail || !phone || !address) {
+        showErr('signupError', 'براہِ کرم تمام لازمی (*) خانے پُر کریں۔');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail)) {
+        showErr('signupError', 'براہِ کرم درست Gmail ایڈریس درج کریں۔');
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 10) {
+        showErr('signupError', 'براہِ کرم درست موبائل نمبر درج کریں۔');
+        return;
+      }
+
+      showErr('signupError', '');
+      pendingSignup = {
+        fullName,
+        shopName,
+        gmail,
+        phone,
+        address,
+        verifyVia,
+        shopImage: uploadedShopImage || (userProfile ? userProfile.shopImage : ''),
+        createdAt: Date.now()
+      };
+      generateAndShowOtp(pendingSignup);
+      showToast('OTP بھیجا گیا — Please Wait 1 Minutes');
+    });
+
+    // Step 2: Verify OTP
+    document.getElementById('btnVerifyOtp')?.addEventListener('click', () => {
+      const entered = (document.getElementById('pfOtpInput')?.value || '').trim();
+      if (!/^\d{6}$/.test(entered)) {
+        showErr('otpError', 'براہِ کرم 6 ہندسوں کا درست OTP درج کریں۔');
+        return;
+      }
+      if (entered !== pendingOtpCode) {
+        showErr('otpError', 'OTP کوڈ درست نہیں ہے۔ براہِ کرم دوبارہ چیک کریں۔');
+        return;
+      }
+
+      stopOtpTimer();
+      userProfile = { ...pendingSignup, verified: true };
+      saveJSON(STORAGE_USER_PROFILE, userProfile);
+      pendingSignup = null;
+      pendingOtpCode = '';
+      updateHeaderProfileUI();
+      renderProfileDashboard();
+      showProfileStep('view');
+      showToast('✅ مبارک ہو! آپ کا TLW اکاؤنٹ تصدیق ہو گیا');
+    });
+
+    document.getElementById('btnResendOtp')?.addEventListener('click', () => {
+      if (pendingSignup) {
+        generateAndShowOtp(pendingSignup);
+        showToast('نیا OTP بھیجا گیا — Please Wait 1 Minutes');
+      }
+    });
+
+    document.getElementById('btnBackToSignup')?.addEventListener('click', () => {
+      stopOtpTimer();
+      showProfileStep('signup');
+    });
+
+    // Step 3: Profile Actions
+    document.getElementById('btnAddMyShopToDir')?.addEventListener('click', () => {
+      if (!userProfile) return;
+      const newEntry = {
+        id: 'profile-' + Date.now(),
+        name: userProfile.shopName,
+        category: 'جنرل سٹور',
+        area: 'مین بازار',
+        phone: userProfile.phone,
+        hours: 'معلوم کریں',
+        desc: `مالک: ${userProfile.fullName} — پتہ: ${userProfile.address}`,
+        isCustom: true,
+        verified: true
+      };
+      customBusinesses.unshift(newEntry);
+      saveJSON(STORAGE_CUSTOM_BIZ, customBusinesses);
+      renderBusinesses();
+      closeAllModals();
+      document.querySelector('#business')?.scrollIntoView({ behavior: 'smooth' });
+      showToast('آپ کی دکان TLW ڈائریکٹری میں شامل ہو گئی!');
+    });
+
+    document.getElementById('btnEditProfile')?.addEventListener('click', () => {
+      if (!userProfile) return;
+      document.getElementById('pfFullName').value = userProfile.fullName || '';
+      document.getElementById('pfShopName').value = userProfile.shopName || '';
+      document.getElementById('pfGmail').value = userProfile.gmail || '';
+      document.getElementById('pfPhone').value = userProfile.phone || '';
+      document.getElementById('pfAddress').value = userProfile.address || '';
+      uploadedShopImage = userProfile.shopImage || '';
+      const preview = document.getElementById('shopImgPreview');
+      const placeholder = document.getElementById('shopImgPlaceholder');
+      if (preview && uploadedShopImage) {
+        preview.src = uploadedShopImage;
+        preview.style.display = 'block';
+        if (placeholder) placeholder.style.display = 'none';
+      }
+      showProfileStep('signup');
+    });
+
+    document.getElementById('btnLogoutProfile')?.addEventListener('click', () => {
+      userProfile = null;
+      uploadedShopImage = '';
+      localStorage.removeItem(STORAGE_USER_PROFILE);
+      updateHeaderProfileUI();
+      showProfileStep('signup');
+      document.getElementById('profileSignupForm')?.reset();
+      showToast('آپ لاگ آؤٹ ہو گئے ہیں۔');
+    });
+  }
+
   // Boot
   function init() {
     document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
     initTopMetaBar();
+    initProfileFeature();
     renderTicker();
     renderStats();
     renderHub();
