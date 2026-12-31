@@ -1749,7 +1749,7 @@
       { count: '200+', label: isEn ? 'Schools & Colleges' : (isPa ? 'سکول تے کالجز' : 'سکولز و کالجز'), href: './education.html' },
       { count: '30+', label: isEn ? 'Hospitals, RHCs & BHUs' : (isPa ? 'ہسپتال تے مراکز' : 'ہسپتال، RHC و BHU'), href: './health.html' },
       { count: '100+', label: isEn ? 'Markets & Businesses' : (isPa ? 'منڈیاں تے کاروبار' : 'بازار و کاروبار'), href: './business.html' },
-      { count: String(DATA.emergency.length), label: isEn ? 'Emergency Helplines' : (isPa ? 'ہنگامی نمبر' : 'ہنگامی نمبرز'), href: '#emergency' }
+      { count: String(DATA.emergency.length), label: isEn ? 'Emergency Helplines' : (isPa ? 'ہنگامی نمبر' : 'ہنگامی نمبرز'), href: './emergency.html' }
     ];
     bar.innerHTML = items
       .map((it) => `<a href="${it.href}" class="portal-index-item"><strong>${esc(it.count)}</strong><span>${esc(it.label)}</span></a>`)
