@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تاندلیانوالہ کا لائیو نقشہ (GPS & Satellite) | Tandlianwala.pk</title>
+  <meta name="description" content="تحصیل تاندلیانوالہ کا لائیو انٹرایکٹو نقشہ: Street Map، Satellite View، لائیو GPS لوکیشن، غلہ منڈی، ٹی ایچ کیو ہسپتال، شوگر ملز، ریلوے سٹیشن TLW، کالجز اور قصبے۔">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tandlianwala.pk/map.html">
+  <meta property="og:locale" content="ur_PK">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تاندلیانوالہ کا لائیو نقشہ (GPS & Satellite) | Tandlianwala.pk">
+  <meta property="og:description" content="تحصیل تاندلیانوالہ کا لائیو انٹرایکٹو نقشہ: Street Map، Satellite View، لائیو GPS لوکیشن، غلہ منڈی، ٹی ایچ کیو ہسپتال، شوگر ملز، ریلوے سٹیشن TLW، کالجز اور قصبے۔">
+  <meta name="theme-color" content="#047857">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="stylesheet" href="./css/pages.css?v=1">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header class="pg-header">
+    <div class="container pg-topbar">
+      <a href="index.html" class="pg-brand">
+        <img src="./assets/icon.svg" alt="TLW">
+        <div>
+          <strong dir="ltr">TLW • Tandlianwala.pk</strong>
+          <span>تحصیل تاندلیانوالہ، ضلع فیصل آباد</span>
+        </div>
+      </a>
+      <nav class="pg-nav" aria-label="مرکزی مینیو">
+        <a href="index.html">ہوم</a>
+        <a href="city.html">شہر</a>
+        <a href="villages.html">دیہات</a>
+        <a href="business.html">کاروبار</a>
+        <a href="education.html">تعلیم</a>
+        <a href="health.html">صحت</a>
+        <a href="news.html">خبریں</a>
+        <a href="columns.html">کالمز</a>
+        <a href="sports.html">کھیل</a>
+        <a href="culture.html">ثقافت</a>
+        <a href="map.html" class="active">لائیو نقشہ</a>
+      </nav>
+    </div>
+    <nav class="pg-subnav" aria-label="موبائل مینیو">
+      <a href="index.html">ہوم</a>
+        <a href="city.html">شہر</a>
+        <a href="villages.html">دیہات</a>
+        <a href="business.html">کاروبار</a>
+        <a href="education.html">تعلیم</a>
+        <a href="health.html">صحت</a>
+        <a href="news.html">خبریں</a>
+        <a href="columns.html">کالمز</a>
+        <a href="sports.html">کھیل</a>
+        <a href="culture.html">ثقافت</a>
+        <a href="map.html" class="active">لائیو نقشہ</a>
+    </nav>
+  </header>
+
+  <section class="pg-hero">
+    <div class="container">
+      <div class="pg-breadcrumb"><a href="index.html">ہوم</a> / تاندلیانوالہ کا لائیو نقشہ</div>
+      <h1>تاندلیانوالہ کا لائیو نقشہ</h1>
+      <p>Street View، Satellite View اور Live GPS کے ساتھ تاندلیانوالہ کے ہر اہم مقام کا راستہ معلوم کریں</p>
+    </div>
+  </section>
+
+  <main class="pg-main">
+    <div class="container">
+      <div class="map-controls">
+  <button type="button" id="btnMyLocation" class="pg-btn">📍 میری لائیو لوکیشن (GPS)</button>
+  <button type="button" id="btnStreetLayer" class="pg-btn pg-btn--outline">🗺️ Street Map</button>
+  <button type="button" id="btnSatLayer" class="pg-btn pg-btn--outline">🛰️ Satellite View</button>
+  <button type="button" id="btnCenterTlw" class="pg-btn pg-btn--outline">🎯 تاندلیانوالہ سینٹر</button>
+  <a href="https://www.google.com/maps/search/?api=1&query=Tandlianwala,Punjab,Pakistan" target="_blank" rel="noopener noreferrer" class="pg-btn pg-btn--outline">Google Maps میں کھولیں ↗</a>
+</div>
+<div id="liveGpsStatus" style="margin-bottom:10px;font-size:0.9rem;color:#047857;font-weight:700;">تاندلیانوالہ کے تمام اہم مقامات نیچے دکھائے گئے ہیں — کسی بھی نام پر کلک کریں۔</div>
+<div class="live-map-shell">
+  <div id="liveMapCanvas" aria-label="تاندلیانوالہ کا لائیو نقشہ"></div>
+  <div id="liveLandmarkList" class="map-side-list"></div>
+</div>
+    </div>
+  </main>
+
+  <footer class="pg-footer">
+    <div class="container pg-footer-inner">
+      <span>© 2026 Tandlianwala.pk — تحصیل تاندلیانوالہ، ضلع فیصل آباد، پنجاب، پاکستان</span>
+      <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer" class="pg-designer" dir="ltr">
+        <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo">
+        <span>Design by <strong>Ijaz Ahmad Wattoo</strong></span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="./js/data.js?v=12" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="./js/pages.js?v=1" defer></script>
+</body>
+</html>
