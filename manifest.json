@@ -8,8 +8,8 @@
   "orientation": "portrait-primary",
   "dir": "rtl",
   "lang": "ur-PK",
-  "theme_color": "#047857",
-  "background_color": "#ECFDF5",
+  "theme_color": "#121314",
+  "background_color": "#121314",
   "categories": ["news", "lifestyle", "business", "education", "utilities"],
   "icons": [
     {
