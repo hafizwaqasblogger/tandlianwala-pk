@@ -692,27 +692,30 @@
     </div>
   </div>
 
-  <!-- Install App (Android APK Download + Separate TLW App) Modal -->
-  <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-label="TLW ایپ ڈاؤن لوڈ اور انسٹال کریں">
+  <!-- Install App (Separate TLW App + Safe Install Guide, no broken 404 links) -->
+  <div id="installModal" class="modal" role="dialog" aria-modal="true" aria-label="TLW ایپ کھولیں اور انسٹال کریں">
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="margin:0;">📲 TLW ایپ ڈاؤن لوڈ کریں</h3>
+        <h3 style="margin:0;">📲 TLW ایپ انسٹال کریں</h3>
         <button type="button" class="icon-btn" data-close-modal aria-label="بند کریں">✕</button>
       </div>
       <div class="modal-body">
-        <div style="text-align:center;padding:16px;background:var(--mint);border:1.5px solid var(--mint-border);border-radius:16px;margin-bottom:14px;">
+        <div style="text-align:center;padding:18px;background:var(--mint);border:1.5px solid var(--mint-border);border-radius:16px;margin-bottom:14px;">
           <img src="./assets/icon.svg" alt="TLW" width="60" height="60" style="border-radius:14px;margin-bottom:8px;">
-          <h3 style="margin:0 0 4px;">TLW — Android App (APK)</h3>
-          <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-muted);">پہلے APK فائل ڈاؤن لوڈ کریں، پھر اس پر کلک کر کے اپنے فون میں انسٹال کریں۔</p>
-          <a href="https://github.com/hafizwaqasblogger/tandlianwala-pk/releases/latest/download/TLW.apk" class="btn btn--primary" download="TLW.apk" style="width:100%;max-width:300px;">⬇️ Download TLW.apk (Android)</a>
+          <h3 style="margin:0 0 4px;">TLW — الگ موبائل ایپ</h3>
+          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-muted);">ابھی براہِ راست TLW ایپ کھولیں اور اپنے فون یا کمپیوٹر پر انسٹال کریں۔</p>
+          <a href="./app.html" class="btn btn--primary" style="width:100%;max-width:300px;margin-bottom:8px;">🚀 TLW ایپ کھولیں</a>
+          <div>
+            <button type="button" id="btnNativeInstall" class="btn btn--outline btn--sm" style="display:none;margin-top:6px;">📲 اپنے ڈیوائس پر انسٹال کریں</button>
+          </div>
         </div>
-        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:8px;"><strong>انسٹال کرنے کا طریقہ:</strong> APK ڈاؤن لوڈ ہونے کے بعد فائل پر کلک کریں؛ اگر فون "Install unknown apps" کی اجازت مانگے تو Allow کر کے Install دبائیں۔</p>
-        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:0;"><strong>آئی فون (iOS) / براؤزر ایپ:</strong> الگ TLW ایپ لے آؤٹ کھول کر <strong>Share → Add to Home Screen</strong> کریں۔</p>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:6px;"><strong>اینڈرائیڈ (Chrome):</strong> اوپر <strong>"TLW ایپ کھولیں"</strong> دبائیں → Chrome مینیو (⋮) کھولیں → <strong>"Install app" / "Add to Home screen"</strong> پر کلک کریں۔</p>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:8px;"><strong>آئی فون (Safari):</strong> <strong>"TLW ایپ کھولیں"</strong> دبائیں → <strong>Share (↑)</strong> → <strong>"Add to Home Screen"</strong> منتخب کریں۔</p>
+        <p style="font-size:0.82rem;color:var(--ink-subtle);margin:0;padding:8px 10px;background:var(--mint);border-radius:10px;border:1px dashed var(--mint-border);">نوٹ: براہِ راست <strong>TLW.apk</strong> فائل ابھی GitHub Release پر اپ لوڈ ہونا باقی ہے۔ ریلیز ہوتے ہی یہاں ڈاؤن لوڈ لنک بھی فعال کر دیا جائے گا۔</p>
       </div>
       <div class="modal-actions">
-        <a href="./app.html" class="btn btn--outline btn--sm">🚀 الگ TLW ایپ کھولیں</a>
-        <button type="button" id="btnNativeInstall" class="btn btn--soft btn--sm" style="display:none;">ایپ انسٹال کریں</button>
+        <a href="./app.html" class="btn btn--primary btn--sm">TLW ایپ کھولیں ←</a>
         <button type="button" class="btn btn--soft btn--sm" data-close-modal>بند کریں</button>
       </div>
     </div>
