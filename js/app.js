@@ -211,42 +211,39 @@
     }
 
     const [lat, lon] = DATA.meta.coordinates;
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&models=best_match,gfs_seamless&timezone=Asia%2FKarachi&forecast_days=7`;
+    const base = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKarachi&forecast_days=7`;
 
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error('weather fetch failed');
-      const json = await res.json();
-      const cur = json && json.current;
-      if (!cur) throw new Error('invalid weather payload');
+      const [rBest, rGfs] = await Promise.allSettled([
+        fetch(`${base}&models=best_match`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}&models=gfs_seamless`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null))
+      ]);
+      const jBest = rBest.status === 'fulfilled' ? rBest.value : null;
+      const jGfs = rGfs.status === 'fulfilled' ? rGfs.value : null;
+      const cBest = jBest && jBest.current;
+      const cGfs = jGfs && jGfs.current;
+      if (!cBest && !cGfs) throw new Error('invalid weather payload');
 
-      // Blend best_match + NOAA GFS (closely matches Google Weather readings)
-      const temp = avgValid([cur.temperature_2m_best_match, cur.temperature_2m_gfs_seamless, cur.temperature_2m]);
+      // Live blend of Global Best Match + NOAA GFS (closely matches Google Weather)
+      const temp = avgValid([cBest?.temperature_2m, cGfs?.temperature_2m]);
       if (temp == null) throw new Error('no temp');
 
-      const humidity = avgValid([cur.relative_humidity_2m_best_match, cur.relative_humidity_2m_gfs_seamless, cur.relative_humidity_2m]);
-      const wind = avgValid([cur.wind_speed_10m_best_match, cur.wind_speed_10m_gfs_seamless, cur.wind_speed_10m]);
-      const feelsLike = avgValid([cur.apparent_temperature_best_match, cur.apparent_temperature_gfs_seamless, cur.apparent_temperature]);
-      const code = cur.weather_code_best_match ?? cur.weather_code ?? cur.weather_code_gfs_seamless ?? 0;
-      const isDay = cur.is_day_best_match ?? cur.is_day ?? 1;
+      const humidity = avgValid([cBest?.relative_humidity_2m, cGfs?.relative_humidity_2m]);
+      const wind = avgValid([cBest?.wind_speed_10m, cGfs?.wind_speed_10m]);
+      const feelsLike = avgValid([cBest?.apparent_temperature, cGfs?.apparent_temperature]);
+      const code = cBest?.weather_code ?? cGfs?.weather_code ?? 0;
+      const isDay = cBest?.is_day ?? cGfs?.is_day ?? 1;
 
+      const dBest = jBest?.daily;
+      const dGfs = jGfs?.daily;
+      const times = dBest?.time || dGfs?.time || [];
       const daily = [];
-      if (json.daily && Array.isArray(json.daily.time)) {
-        for (let i = 0; i < Math.min(7, json.daily.time.length); i++) {
-          const maxT = avgValid([
-            json.daily.temperature_2m_max_best_match?.[i],
-            json.daily.temperature_2m_max_gfs_seamless?.[i],
-            json.daily.temperature_2m_max?.[i]
-          ]);
-          const minT = avgValid([
-            json.daily.temperature_2m_min_best_match?.[i],
-            json.daily.temperature_2m_min_gfs_seamless?.[i],
-            json.daily.temperature_2m_min?.[i]
-          ]);
-          const dCode = json.daily.weather_code_best_match?.[i] ?? json.daily.weather_code?.[i] ?? 0;
-          if (maxT != null && minT != null) {
-            daily.push({ date: json.daily.time[i], max: maxT, min: minT, code: dCode });
-          }
+      for (let i = 0; i < Math.min(7, times.length); i++) {
+        const maxT = avgValid([dBest?.temperature_2m_max?.[i], dGfs?.temperature_2m_max?.[i]]);
+        const minT = avgValid([dBest?.temperature_2m_min?.[i], dGfs?.temperature_2m_min?.[i]]);
+        const dCode = dBest?.weather_code?.[i] ?? dGfs?.weather_code?.[i] ?? 0;
+        if (maxT != null && minT != null) {
+          daily.push({ date: times[i], max: maxT, min: minT, code: dCode });
         }
       }
 
