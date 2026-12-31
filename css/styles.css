@@ -3367,6 +3367,122 @@ html[lang="en"] .footer-links a:hover {
   padding-left: 4px;
 }
 
+/* ==========================================================================
+   Minimalist, High-Impact Homepage Body Polish
+   (Header, Hero Video Bar, and Footer remain strictly untouched)
+   ========================================================================== */
+main .section {
+  padding-block: 34px;
+}
+
+@media (min-width: 960px) {
+  main .section {
+    padding-block: 40px;
+  }
+}
+
+main .section-head {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+main .section-head h2 {
+  font-size: clamp(1.32rem, 2vw, 1.7rem);
+  margin-bottom: 2px;
+}
+
+main .section-head p {
+  font-size: 0.92rem;
+}
+
+/* Crisp minimalist cards: flat border, subtle elevation only on hover */
+main .card,
+main .hub-card,
+main .info-panel,
+main .form-card,
+main .faq-item {
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(6, 78, 59, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+main .card:hover,
+main .hub-card:hover,
+main .info-panel:hover {
+  box-shadow: 0 10px 26px rgba(6, 78, 59, 0.10);
+  transform: translateY(-2px);
+}
+
+/* High-impact 9-Card Directory Hub */
+main .hub-grid {
+  gap: 14px;
+}
+
+main .hub-card {
+  padding: 16px 18px;
+  border-right: 3px solid #047857;
+}
+
+html[lang="en"] main .hub-card {
+  border-right: 1px solid var(--border);
+  border-left: 3px solid #047857;
+}
+
+/* Minimalist Prayer Times Strip */
+main #prayers {
+  padding-block: 22px !important;
+  border-bottom: 1px solid var(--border);
+}
+
+main .prayer-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid #047857;
+  padding: 10px 8px;
+  box-shadow: 0 1px 3px rgba(6, 78, 59, 0.04);
+}
+
+/* Minimalist Portal Index Bar */
+main .portal-index-item {
+  border-radius: 12px;
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(6, 78, 59, 0.04);
+  padding: 12px 10px;
+}
+
+/* Cleaner News Cards */
+main .news-item-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+
+/* Keep Govt / Directory grids tighter & balanced */
+main .cards-grid {
+  gap: 14px;
+}
+
+main .card {
+  padding: 16px;
+}
+
+/* Clean Emergency Strip */
+main #emergency .emergency-card {
+  border-radius: 14px;
+  padding: 14px 10px;
+}
+
+/* Compact FAQ */
+main .faq-list {
+  gap: 8px;
+}
+
+main .faq-item summary {
+  padding: 13px 16px;
+  font-size: 0.96rem;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
