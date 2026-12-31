@@ -7,6 +7,15 @@
      Deep Green: #064E3B
    ========================================================================== */
 
+/* Custom Uploaded Font: Jameel Noori Nastaleeq (Entire Website) */
+@font-face {
+  font-family: 'Jameel Noori Nastaleeq';
+  src: url('../assets/fonts/JameelNooriNastaleeq.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --emerald: #047857;
   --emerald-hover: #059669;
@@ -26,8 +35,8 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-pill: 999px;
-  --font-ui: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --font-nastaliq: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  --font-ui: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  --font-nastaliq: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
   --max-w: 1240px;
   --header-h: 72px;
 }
@@ -45,8 +54,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 16px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 1.95;
   color: var(--ink);
   background: var(--mint);
   overflow-x: hidden;
@@ -96,7 +105,7 @@ a:hover {
   color: var(--emerald-deep);
 }
 
-button, input, select, textarea {
+button, input, select, textarea, h1, h2, h3, h4, p, a, span, li, td, th, label, summary, strong {
   font-family: var(--font-ui);
 }
 
