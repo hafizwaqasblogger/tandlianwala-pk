@@ -3234,6 +3234,139 @@ html[data-theme="dark"] body {
   border-color: rgba(255, 255, 255, 0.45);
 }
 
+/* ==========================================================================
+   Data Management Summary Bar (Inspired by dgkhan.pk & kotaddu.com)
+   ========================================================================== */
+.portal-index-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (min-width: 640px) {
+  .portal-index-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .portal-index-bar {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.portal-index-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  color: var(--emerald-deep);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.portal-index-item:hover {
+  border-color: #E0181B;
+  background: #E0181B;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.portal-index-item strong {
+  font-size: 1.35rem;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.15;
+  color: #047857;
+}
+
+.portal-index-item span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.portal-index-item:hover strong,
+.portal-index-item:hover span {
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   English LTR Smart-City Portal Layout (Matching wahcantt.com & kotaddu.com)
+   ========================================================================== */
+html[lang="en"] {
+  --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-nastaliq: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  direction: ltr;
+}
+
+html[lang="en"] body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.58;
+  text-align: left;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea,
+html[lang="en"] p,
+html[lang="en"] a,
+html[lang="en"] span,
+html[lang="en"] li,
+html[lang="en"] td,
+html[lang="en"] th,
+html[lang="en"] label,
+html[lang="en"] summary,
+html[lang="en"] strong {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif !important;
+}
+
+html[lang="en"] h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+html[lang="en"] h2,
+html[lang="en"] h3 {
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+html[lang="en"] .brand-title,
+html[lang="en"] .brand-sub,
+html[lang="en"] .facts-table th,
+html[lang="en"] .facts-table td,
+html[lang="en"] .landmark-btn,
+html[lang="en"] .search-result-item,
+html[lang="en"] .profile-detail-list {
+  text-align: left;
+}
+
+html[lang="en"] .nav-link::before,
+html[lang="en"] .chip::before,
+html[lang="en"] .quick-tag::before,
+html[lang="en"] .hub-card::before {
+  transform-origin: left center;
+}
+
+html[lang="en"] .news-item-card:hover {
+  transform: translateX(3px);
+}
+
+html[lang="en"] .footer-links a:hover {
+  padding-right: 0;
+  padding-left: 4px;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
