@@ -14,9 +14,9 @@ window.TLW_DATA = {
     railwayCode: 'TLW',
     dialCode: '041',
     coordinates: [31.0333, 73.1333],
-    email: 'info@tandlianwala.pk',
-    phone: '0300-0000000',
-    whatsapp: '923000000000'
+    email: 'Ijaztwl@gmail.com',
+    phone: '03438767216',
+    whatsapp: '923438767216'
   },
 
   ticker: [
