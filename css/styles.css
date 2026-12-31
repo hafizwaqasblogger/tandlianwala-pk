@@ -16,21 +16,25 @@
   font-display: swap;
 }
 
+/* Brand Palette: Kohl #121314 | Aurora #2FB463 | Ember #E0181B */
 :root {
-  --emerald: #047857;
-  --emerald-hover: #059669;
-  --emerald-deep: #064E3B;
-  --mint: #ECFDF5;
-  --mint-strong: #D1FAE5;
-  --mint-border: #A7F3D0;
+  --kohl: #121314;
+  --aurora: #2FB463;
+  --ember: #E0181B;
+  --emerald: #2FB463;
+  --emerald-hover: #259B53;
+  --emerald-deep: #121314;
+  --mint: #F2FBF5;
+  --mint-strong: #DCF5E6;
+  --mint-border: #9CE0B7;
   --white: #FFFFFF;
-  --ink: #0F2A22;
-  --ink-muted: #3A5A50;
-  --ink-subtle: #5C7A70;
-  --border: #D6E8E1;
-  --shadow-sm: 0 2px 10px rgba(6, 78, 59, 0.06);
-  --shadow-md: 0 10px 30px rgba(6, 78, 59, 0.10);
-  --shadow-lg: 0 20px 50px rgba(6, 78, 59, 0.16);
+  --ink: #121314;
+  --ink-muted: #33393D;
+  --ink-subtle: #5C656B;
+  --border: #D9E2DC;
+  --shadow-sm: 0 2px 10px rgba(18, 19, 20, 0.08);
+  --shadow-md: 0 10px 30px rgba(18, 19, 20, 0.14);
+  --shadow-lg: 0 20px 50px rgba(18, 19, 20, 0.22);
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -3053,6 +3057,110 @@ html[data-theme="dark"] .facts-table th {
 .hero--video .hero-quick-link--outline:hover {
   background: rgba(255, 255, 255, 0.26);
   color: #FFFFFF;
+}
+
+/* Final Palette Overrides: Kohl #121314 | Aurora #2FB463 | Ember #E0181B */
+.site-header {
+  background: #121314 !important;
+  border-bottom: 2px solid #2FB463;
+}
+.meta-topbar {
+  background: #0A0B0C !important;
+  border-bottom: 1px solid rgba(47, 180, 99, 0.3);
+}
+.meta-sep {
+  color: #E0181B !important;
+}
+.ticker-bar {
+  background: #191B1D !important;
+}
+.header-news__label {
+  background: #E0181B !important;
+  color: #FFFFFF !important;
+}
+.header-news__label .pulse-dot {
+  background: #FFFFFF !important;
+}
+.header-news__track-wrap::before {
+  background: linear-gradient(270deg, #191B1D, rgba(25, 27, 29, 0)) !important;
+}
+.header-news__track-wrap::after {
+  background: linear-gradient(90deg, #191B1D, rgba(25, 27, 29, 0)) !important;
+}
+.btn-header--primary {
+  background: #2FB463 !important;
+  color: #121314 !important;
+  border-color: #2FB463 !important;
+}
+.btn-header--primary:hover {
+  background: #FFFFFF !important;
+  color: #121314 !important;
+}
+.hero-video-overlay {
+  background: linear-gradient(160deg, rgba(18, 19, 20, 0.72) 0%, rgba(18, 19, 20, 0.42) 55%, rgba(18, 19, 20, 0.78) 100%) !important;
+}
+.hero--video .hero-search-card,
+.hero--video .hero-stats-panel {
+  background: rgba(18, 19, 20, 0.48) !important;
+  border-color: rgba(47, 180, 99, 0.55) !important;
+}
+.hero--video .hero-search-btn {
+  background: #2FB463 !important;
+  color: #121314 !important;
+  font-weight: 800;
+}
+.hero--video .hero-search-btn:hover {
+  background: #E0181B !important;
+  color: #FFFFFF !important;
+}
+.hero--video .hero-quick-link {
+  background: rgba(47, 180, 99, 0.88) !important;
+  color: #121314 !important;
+}
+.hero--video .hero-quick-link--outline {
+  background: rgba(18, 19, 20, 0.48) !important;
+  border-color: #2FB463 !important;
+  color: #FFFFFF !important;
+}
+.section--deep,
+.site-footer {
+  background: #121314 !important;
+}
+.site-footer {
+  border-top: 4px solid #E0181B !important;
+}
+.emergency-card {
+  background: rgba(224, 24, 27, 0.16) !important;
+  border-color: rgba(224, 24, 27, 0.55) !important;
+}
+.emergency-card:hover {
+  background: rgba(224, 24, 27, 0.34) !important;
+}
+.emergency-number {
+  color: #2FB463 !important;
+}
+.news-featured {
+  background: linear-gradient(145deg, #121314 0%, #1F2326 60%, #2FB463 140%) !important;
+  border-right: 4px solid #E0181B;
+}
+.section-kicker {
+  background: #121314 !important;
+  color: #2FB463 !important;
+}
+.pill--dark {
+  background: #121314 !important;
+  color: #FFFFFF !important;
+}
+.bottom-nav-item.active,
+.bottom-nav-item:hover {
+  color: #E0181B !important;
+}
+.animated-border-frame::before,
+.designer-avatar-btn::before {
+  background: conic-gradient(from 0deg, #E0181B 0deg 90deg, #2FB463 90deg 180deg, #121314 180deg 270deg, #2FB463 270deg 360deg) !important;
+}
+html[data-theme="dark"] body {
+  background: #121314 !important;
 }
 
 /* Print Friendly */
