@@ -301,7 +301,7 @@ button, input, a { font-family: var(--font); touch-action: manipulation; }
 .app-link-btn:hover,
 .app-em-card:hover,
 .app-footer-credit a:hover {
-  background: #E0181B !important;
+  background: linear-gradient(270deg, #E0181B 0%, #7F1D1D 52%, #121314 100%) !important;
   border-color: #E0181B !important;
   color: #FFFFFF !important;
 }
