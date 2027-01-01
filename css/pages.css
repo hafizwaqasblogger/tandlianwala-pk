@@ -531,6 +531,94 @@ html[lang="en"] .footer-links a::before {
   animation: sfRotate 2.8s linear infinite;
 }
 @keyframes sfRotate { to { transform: rotate(360deg); } }
+/* ==========================================================================
+   Global Red (#E0181B) + White Text Hover Effect on ALL Sub-Page Buttons
+   ========================================================================== */
+.pg-btn,
+.pg-btn--outline,
+.btn-header,
+.btn-header--primary,
+.map-lm-btn,
+.snp-card,
+.pg-card a.pg-btn,
+.smd-sport-faq summary,
+.sh-mobile-drawer a,
+.designer-credit {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease !important;
+}
+
+.pg-btn::before,
+.btn-header::before,
+.map-lm-btn::before,
+.sh-mobile-drawer a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .pg-btn::before,
+html[lang="en"] .btn-header::before,
+html[lang="en"] .map-lm-btn::before,
+html[lang="en"] .sh-mobile-drawer a::before {
+  transform-origin: left center;
+}
+
+.pg-btn:hover,
+.pg-btn--outline:hover,
+.btn-header:hover,
+.btn-header--primary:hover,
+.map-lm-btn:hover,
+.sh-mobile-drawer a:hover,
+.btn-menu-toggle:hover,
+.meta-theme-btn:hover,
+.meta-weather:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+  background: #E0181B !important;
+}
+
+.pg-btn:hover::before,
+.btn-header:hover::before,
+.map-lm-btn:hover::before,
+.sh-mobile-drawer a:hover::before {
+  transform: scaleX(1);
+}
+
+.pg-btn:hover *,
+.btn-header:hover *,
+.map-lm-btn:hover *,
+.sh-mobile-drawer a:hover * {
+  color: #FFFFFF !important;
+}
+
+.map-lm-btn:hover .pg-pill {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+.smd-sport-faq summary:hover {
+  background: #E0181B;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.designer-credit:hover,
+.pg-designer:hover {
+  background: #E0181B !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
 .designer-avatar {
   position: relative;
   z-index: 1;
