@@ -381,6 +381,12 @@ html[lang="en"] .nav-link::before { transform-origin: left center; }
   color: #FFFFFF;
   font-size: 0.8rem;
   white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.header-news__item:hover {
+  background: #E0181B;
+  border-color: #E0181B;
+  color: #FFFFFF;
 }
 @keyframes shTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
@@ -449,13 +455,35 @@ html[data-theme="dark"] .pg-card p, html[data-theme="dark"] .smd-sport-copy p { 
   gap: 7px;
 }
 .footer-links a {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  z-index: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
   color: #D1FAE5;
   font-size: 0.9rem;
-  transition: color 0.16s ease, padding 0.16s ease;
+  transition: color 0.18s ease;
+}
+.footer-links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+html[lang="en"] .footer-links a::before {
+  transform-origin: left center;
 }
 .footer-links a:hover {
   color: #FFFFFF;
-  padding-right: 4px;
+}
+.footer-links a:hover::before {
+  transform: scaleX(1);
 }
 .footer-bottom {
   border-top: 1px solid rgba(236, 253, 245, 0.16);
