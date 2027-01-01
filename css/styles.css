@@ -3972,6 +3972,53 @@ html[lang="en"] .mobile-drawer__links a::before {
   color: #FFFFFF !important;
 }
 
+/* Global Red & Black Mix Hover Gradient (#E0181B + #121314) */
+:root {
+  --hover-red-black: linear-gradient(270deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+}
+html[lang="en"] {
+  --hover-red-black: linear-gradient(90deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+}
+
+/* Override solid #E0181B hover wipe layers with Red + Black mix */
+.nav-link::before,
+.chip::before,
+.quick-tag::before,
+.hub-card::before,
+.qdir-list a::before,
+.footer-links a::before,
+.news-item-card::before,
+.btn--outline::before,
+.header-news__item::before,
+.btn::before,
+.btn-header::before,
+.hero-search-btn::before,
+.hero-quick-link::before,
+.landmark-btn::before,
+.search-result-item::before,
+.mobile-drawer__links a::before {
+  background: var(--hover-red-black) !important;
+}
+
+.icon-btn:hover,
+.designer-link-pill:hover,
+.btn-menu-toggle:hover,
+.meta-theme-btn:hover,
+.meta-weather:hover,
+.bottom-nav-item:hover,
+.faq-item summary:hover,
+.designer-credit:hover,
+.header-news__item:hover,
+#btnToggleTicker:hover,
+.portal-index-item:hover,
+.btn-quick-dir.is-active,
+.qdir-dropdown-head .icon-btn:hover,
+.hero--video .hero-search-btn:hover {
+  background: var(--hover-red-black) !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
