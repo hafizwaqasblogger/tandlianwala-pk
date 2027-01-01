@@ -1,5 +1,5 @@
 /**
- * Tandlianwala.pk — Shared Homepage 4-Column Footer for All Sub-Pages
+ * Tandlianwala.pk — Shared Homepage 4-Column Footer + In-Page Designer Lightbox for All Sub-Pages
  */
 (function () {
   'use strict';
@@ -51,9 +51,9 @@
         <div class="footer-bottom">
           <span>© 2027 Tandlianwala.pk — تمام حقوق محفوظ ہیں۔</span>
           <div class="designer-credit" dir="ltr">
-            <a href="./assets/ijaz-ahmad-wattoo.jpg" target="_blank" rel="noopener noreferrer" class="designer-avatar-btn" title="تصویر بڑی دیکھنے کے لیے کلک کریں">
+            <button type="button" id="sfBtnViewDesignerImg" class="designer-avatar-btn" aria-label="View Ijaz Ahmad Wattoo photo" title="تصویر بڑی دیکھنے کے لیے کلک کریں">
               <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" class="designer-avatar" width="38" height="38" loading="lazy">
-            </a>
+            </button>
             <span>Design by <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer" class="designer-link">Ijaz Ahmad Wattoo</a></span>
           </div>
         </div>
@@ -62,4 +62,49 @@
   `;
 
   existingFooter.outerHTML = footerHTML;
+
+  // Inject In-Page Lightbox Modal (Animated White, Green & Red Border — never leaves page)
+  if (!document.getElementById('sfImageViewerModal')) {
+    const modal = document.createElement('div');
+    modal.id = 'sfImageViewerModal';
+    modal.className = 'sf-img-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Ijaz Ahmad Wattoo Image Viewer');
+    modal.innerHTML = `
+      <div class="sf-img-backdrop" data-sf-close></div>
+      <div class="sf-img-shell">
+        <button type="button" class="sf-img-close" data-sf-close aria-label="بند کریں">✕</button>
+        <div class="sf-img-frame">
+          <div class="sf-img-inner">
+            <img src="./assets/ijaz-ahmad-wattoo.jpg" alt="Ijaz Ahmad Wattoo" class="sf-img-view">
+          </div>
+        </div>
+        <div class="sf-img-caption" dir="ltr">
+          <a href="https://www.facebook.com/ijazahmadadsenseseller" target="_blank" rel="noopener noreferrer" class="sf-img-pill">
+            Ijaz Ahmad Wattoo ↗
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const open = () => {
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+
+    document.getElementById('sfBtnViewDesignerImg')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      open();
+    });
+    modal.querySelectorAll('[data-sf-close]').forEach((el) => el.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+    });
+  }
 })();
