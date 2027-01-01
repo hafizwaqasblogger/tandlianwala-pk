@@ -3681,6 +3681,162 @@ html[data-theme="dark"] .qdir-list a {
   display: none;
 }
 
+/* Fast Right-to-Left Red Hover Effect for Footer Links, News Cards & Buttons */
+.footer-links a {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  z-index: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  transition: color 0.18s ease !important;
+}
+
+.footer-links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .footer-links a::before {
+  transform-origin: left center;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF !important;
+  padding-right: 12px !important;
+}
+
+html[lang="en"] .footer-links a:hover {
+  padding-left: 12px !important;
+}
+
+.footer-links a:hover::before {
+  transform: scaleX(1);
+}
+
+.news-item-card {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+.news-item-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 12px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .news-item-card::before {
+  transform-origin: left center;
+}
+
+.news-item-card:hover {
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
+.news-item-card:hover::before {
+  transform: scaleX(1);
+}
+
+.news-item-card:hover h3,
+.news-item-card:hover p,
+.news-item-card:hover span {
+  color: #FFFFFF !important;
+}
+
+.news-item-card:hover .pill {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+.btn--outline {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.btn--outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .btn--outline::before {
+  transform-origin: left center;
+}
+
+.btn--outline:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+  background: transparent !important;
+}
+
+.btn--outline:hover::before {
+  transform: scaleX(1);
+}
+
+/* Breaking News Ticker Items & Pause Button Red Hover Effect */
+.header-news__item {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.header-news__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .header-news__item::before {
+  transform-origin: left center;
+}
+
+.header-news__item:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+  background: #E0181B !important;
+}
+
+.header-news__item:hover::before {
+  transform: scaleX(1);
+}
+
+#btnToggleTicker:hover {
+  background: #E0181B !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
