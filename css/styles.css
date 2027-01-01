@@ -3837,6 +3837,141 @@ html[lang="en"] .header-news__item::before {
   color: #FFFFFF !important;
 }
 
+/* ==========================================================================
+   Global Red (#E0181B) + White Text Hover Effect on ALL Buttons & Cards
+   (Right-to-Left sweep in Urdu/Punjabi RTL, Left-to-Right in English LTR)
+   ========================================================================== */
+.btn,
+.btn--primary,
+.btn--soft,
+.btn--outline,
+.btn-header,
+.btn-header--primary,
+.hero-search-btn,
+.hero-quick-link,
+.hero-quick-link--outline,
+.portal-index-item,
+.landmark-btn,
+.search-result-item,
+.faq-item summary,
+.bottom-nav-item,
+.mobile-drawer__links a,
+.card,
+.info-panel,
+.designer-link-pill,
+.icon-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease !important;
+}
+
+.btn::before,
+.btn-header::before,
+.hero-search-btn::before,
+.hero-quick-link::before,
+.landmark-btn::before,
+.search-result-item::before,
+.mobile-drawer__links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #E0181B;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+html[lang="en"] .btn::before,
+html[lang="en"] .btn-header::before,
+html[lang="en"] .hero-search-btn::before,
+html[lang="en"] .hero-quick-link::before,
+html[lang="en"] .landmark-btn::before,
+html[lang="en"] .search-result-item::before,
+html[lang="en"] .mobile-drawer__links a::before {
+  transform-origin: left center;
+}
+
+.btn:hover,
+.btn--primary:hover,
+.btn--soft:hover,
+.btn--outline:hover,
+.btn-header:hover,
+.btn-header--primary:hover,
+.hero-search-btn:hover,
+.hero-quick-link:hover,
+.hero-quick-link--outline:hover,
+.landmark-btn:hover,
+.search-result-item:hover,
+.mobile-drawer__links a:hover,
+.icon-btn:hover,
+.designer-link-pill:hover,
+.btn-menu-toggle:hover,
+.meta-theme-btn:hover,
+.meta-weather:hover {
+  color: #FFFFFF !important;
+  border-color: #E0181B !important;
+}
+
+.btn:hover::before,
+.btn-header:hover::before,
+.hero-search-btn:hover::before,
+.hero-quick-link:hover::before,
+.landmark-btn:hover::before,
+.search-result-item:hover::before,
+.mobile-drawer__links a:hover::before {
+  transform: scaleX(1);
+}
+
+.icon-btn:hover,
+.designer-link-pill:hover,
+.btn-menu-toggle:hover,
+.meta-theme-btn:hover,
+.meta-weather:hover,
+.bottom-nav-item:hover {
+  background: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
+.btn:hover *,
+.btn-header:hover *,
+.hero-quick-link:hover *,
+.landmark-btn:hover *,
+.search-result-item:hover *,
+.mobile-drawer__links a:hover *,
+.meta-weather:hover *,
+.bottom-nav-item:hover * {
+  color: #FFFFFF !important;
+}
+
+.landmark-btn:hover .pill,
+.search-result-item:hover .pill {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+.faq-item summary:hover {
+  background: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
+.faq-item summary:hover::after {
+  color: #FFFFFF !important;
+}
+
+.designer-credit:hover {
+  background: #E0181B !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
+.designer-credit:hover a,
+.designer-credit:hover span {
+  color: #FFFFFF !important;
+}
+
 /* Print Friendly */
 @media print {
   .site-header, .mobile-bottom-nav, .hero-search-card, .modal, .toast {
