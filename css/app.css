@@ -291,3 +291,26 @@ button, input, a { font-family: var(--font); touch-action: manipulation; }
   font-size: 0.88rem; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 400;
 }
 .app-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Global Red (#E0181B) + White Text Hover Effect on ALL App Buttons */
+.app-tile:hover,
+.app-btn-primary:hover,
+.app-btn-soft:hover,
+.app-icon-btn:hover,
+.app-tab:hover,
+.app-link-btn:hover,
+.app-em-card:hover,
+.app-footer-credit a:hover {
+  background: #E0181B !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+.app-tile:hover *,
+.app-btn-primary:hover *,
+.app-btn-soft:hover *,
+.app-icon-btn:hover *,
+.app-tab:hover *,
+.app-em-card:hover *,
+.app-footer-credit a:hover * {
+  color: #FFFFFF !important;
+}
