@@ -619,6 +619,46 @@ html[lang="en"] .sh-mobile-drawer a::before {
   color: #FFFFFF !important;
 }
 
+/* Red & Black Mix Hover Gradient (#E0181B + #121314) across all sub-pages */
+:root {
+  --hover-red-black: linear-gradient(270deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+}
+html[lang="en"] {
+  --hover-red-black: linear-gradient(90deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+}
+
+.pg-nav a::before,
+.pg-subnav a::before,
+.smd-sl-card::before,
+.smd-tabs-pill::before,
+.snp-cat::before,
+.nav-link::before,
+.footer-links a::before,
+.pg-btn::before,
+.btn-header::before,
+.map-lm-btn::before,
+.sh-mobile-drawer a::before {
+  background: var(--hover-red-black) !important;
+}
+
+.pg-btn:hover,
+.pg-btn--outline:hover,
+.btn-header:hover,
+.btn-header--primary:hover,
+.map-lm-btn:hover,
+.sh-mobile-drawer a:hover,
+.btn-menu-toggle:hover,
+.meta-theme-btn:hover,
+.meta-weather:hover,
+.header-news__item:hover,
+.smd-sport-faq summary:hover,
+.designer-credit:hover,
+.pg-designer:hover {
+  background: var(--hover-red-black) !important;
+  border-color: #E0181B !important;
+  color: #FFFFFF !important;
+}
+
 .designer-avatar {
   position: relative;
   z-index: 1;
