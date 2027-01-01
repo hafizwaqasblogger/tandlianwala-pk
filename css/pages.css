@@ -518,10 +518,114 @@ html[lang="en"] .footer-links a::before {
 .designer-avatar-btn {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 2.5px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
+}
+
+/* Shared In-Page Designer Image Lightbox (Mobile & Desktop) */
+.sf-img-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.sf-img-modal.is-open {
+  display: flex;
+}
+.sf-img-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 78, 59, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.sf-img-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: min(440px, 92vw);
+}
+.sf-img-close {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  z-index: 10;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: #064E3B;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+.sf-img-close:hover {
+  background: linear-gradient(270deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+}
+.sf-img-frame {
+  position: relative;
+  padding: 5px;
+  border-radius: 22px;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+}
+.sf-img-frame::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, #FFFFFF 0deg 80deg, #047857 80deg 170deg, #E0181B 170deg 260deg, #064E3B 260deg 360deg);
+  animation: sfRotate 3s linear infinite;
+}
+.sf-img-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #064E3B;
+}
+.sf-img-view {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.sf-img-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #064E3B;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 800;
+  font-size: 0.94rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.sf-img-pill:hover {
+  background: linear-gradient(270deg, #E0181B 0%, #7F1D1D 52%, #121314 100%);
+  color: #FFFFFF;
 }
 .designer-avatar-btn::before {
   content: "";
