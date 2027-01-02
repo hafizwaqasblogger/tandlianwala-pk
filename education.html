@@ -65,7 +65,18 @@
 
   <main class="pg-main">
     <div class="container">
+      <div class="pg-toolbar">
+        <input type="search" id="pgEduSearch" class="pg-input" placeholder="🔍 سکول، کالج، چک نمبر یا علاقہ تلاش کریں (مثلاً: Graduate, Superior, 452, TEVTA)...">
+        <select id="pgEduSector" class="pg-select" aria-label="سیکٹر فلٹر">
+          <option value="تمام">تمام ادارے (سرکاری و نجی)</option>
+          <option value="سرکاری">سرکاری (Government)</option>
+          <option value="نجی">نجی (Private)</option>
+        </select>
+      </div>
       <div id="pgEduGrid" class="pg-grid"></div>
+      <div class="pg-card" style="margin-top:18px;border-right:4px solid #E0181B;">
+        <p style="margin:0;font-size:0.86rem;color:#064E3B;"><strong>معلومات کی تصدیق:</strong> سرکاری و نجی تعلیمی اداروں کی یہ فہرست عوامی تعلیمی ریکارڈز (GCUF, PU, TEVTA, Eduvision) کی بنیاد پر مرتب کی گئی ہے۔ <strong>آخری تصدیق:</strong> جنوری 2027 • اپنا سکول یا اکیڈمی شامل کرنے کے لیے رابطہ: <strong>03438767216</strong></p>
+      </div>
     </div>
   </main>
 
@@ -79,9 +90,9 @@
     </div>
   </footer>
 
-  <script src="./js/data.js?v=22" defer></script>
+  <script src="./js/data.js?v=38" defer></script>
   
-  <script src="./js/pages.js?v=2" defer></script>
+  <script src="./js/pages.js?v=3" defer></script>
   <script src="./js/site-footer.js?v=2" defer></script>
 </body>
 </html>
