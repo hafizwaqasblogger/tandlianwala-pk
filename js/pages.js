@@ -181,7 +181,39 @@
   initLiveMapPage();
   renderVillagesPage();
   renderBusinessPage();
-  renderSimpleGrid('pgEduGrid', DATA.education, (e) => `<article class="pg-card"><div style="display:flex;justify-content:space-between;"><span class="pg-pill">${esc(e.level)}</span><span class="pg-pill pg-pill--dark">${esc(e.sector)}</span></div><h3>${esc(e.name)}</h3><p>${esc(e.desc)}</p><div style="color:#047857;font-size:0.85rem;">📍 ${esc(e.area)}</div></article>`);
+  function renderEducationPage() {
+    const grid = document.getElementById('pgEduGrid');
+    if (!grid) return;
+    const search = document.getElementById('pgEduSearch');
+    const sectorSel = document.getElementById('pgEduSector');
+
+    const draw = () => {
+      const q = (search?.value || '').trim().toLowerCase();
+      const sec = sectorSel?.value || 'تمام';
+      const list = DATA.education.filter((e) =>
+        (sec === 'تمام' || e.sector === sec) &&
+        (!q || e.name.toLowerCase().includes(q) || e.level.toLowerCase().includes(q) || e.area.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q))
+      );
+      grid.innerHTML = list.map((e) => `
+        <article class="pg-card">
+          <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <span class="pg-pill">${esc(e.level)}</span>
+            <span class="pg-pill pg-pill--dark">${esc(e.sector)}</span>
+          </div>
+          <h3>${esc(e.name)}</h3>
+          <p>${esc(e.desc)}</p>
+          <div style="color:#047857;font-size:0.86rem;">📍 ${esc(e.area)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;">
+            ${e.mapUrl ? `<a href="${esc(e.mapUrl)}" target="_blank" rel="noopener noreferrer" class="pg-btn" style="padding:5px 12px;font-size:0.84rem;">📍 لائیو لوکیشن ↗</a>` : ''}
+          </div>
+        </article>`).join('') || '<p>کوئی تعلیمی ادارہ نہیں ملا۔</p>';
+    };
+    search?.addEventListener('input', draw);
+    sectorSel?.addEventListener('change', draw);
+    draw();
+  }
+
+  renderEducationPage();
   renderSimpleGrid('pgHealthGrid', DATA.health, (h) => `
     <article class="pg-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
