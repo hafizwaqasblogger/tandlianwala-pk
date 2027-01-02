@@ -27,14 +27,16 @@
               <li><a href="./business.html">بزنس ڈائریکٹری</a></li>
               <li><a href="./education.html">اسکولز اور کالجز</a></li>
               <li><a href="./health.html">ڈاکٹرز اور ہسپتال</a></li>
+              <li><a href="./jobs.html">نوکریاں اور کیریئر</a></li>
             </ul>
           </div>
           <div>
             <h3>شہر اور علاقہ</h3>
             <ul class="footer-links">
               <li><a href="./city.html">شہر تاندلیانوالہ</a></li>
+              <li><a href="./government.html">سرکاری دفاتر</a></li>
+              <li><a href="./property.html">پراپرٹی اور ریئل اسٹیٹ</a></li>
               <li><a href="./map.html">لائیو نقشہ (GPS &amp; Satellite)</a></li>
-              <li><a href="./culture.html">ثقافت اور روایات</a></li>
               <li><a href="./sports.html">کھیل اور کلبز</a></li>
             </ul>
           </div>
